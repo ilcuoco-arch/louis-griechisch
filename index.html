@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louis lernt Griechisch</title>
+<meta name="claude:search" content="Ein Lernspiel für Kinder, mit dem man Neugriechisch nach der Birkenbihl-Methode lernt: Dialoge aus dem Urlaub entschlüsseln, mitlesen, im Hintergrund hören und dann spielen. Mit einer Inselkarte und Stationen, Aussprache zum Antippen, Lautschrift, einem Buchstaben-Detektiv für das griechische Alphabet und einem Rätsel mit Straßenschildern. Weiße Häuser, ägäisches Blau und Sonnengelb.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061a30);--ink:light-dark(#0c2340,#eaf4ff);--soft:light-dark(#4b6584,#a9c3df);--card:light-dark(#ffffff,#0c2a4b);--line:light-dark(#d5e6f7,#1d426b);--sea:#0b5fa5;--sea2:#1f86d1;--sun:#ffc531;--ok:#1f9d63;--bad:#d6455d;--pale:light-dark(#eaf4fe,#0f3257)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Comfortaa,Andika,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.4vw,34px)}h3{font-size:20px}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.band{padding:clamp(20px,3.5vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--sea);color:#fff}
+.hrow{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.gr{font-size:clamp(20px,2.6vw,28px);margin-top:6px}
+.gr small,.lat{color:#cfe6ff;font-size:.7em;margin-left:8px}
+.score{display:flex;align-items:center;gap:8px;background:#ffffff1f;border-radius:999px;padding:8px 16px;font-weight:700;font-size:20px}
+.st{width:1em;height:1em;fill:var(--sun);flex:none;vertical-align:-.12em}
+.st.off{fill:none;stroke:currentColor;stroke-width:1.6;opacity:.45}
+/* Startseite */
+.home{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+.map{width:100%;height:auto;display:block;border-radius:22px;background:#2a8fd6}
+.map a{cursor:pointer}.map a:hover circle.ring,.map a:focus circle.ring{stroke:var(--sun);stroke-width:7}
+.stations{display:grid;gap:10px}
+.sta{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:10px 14px;min-height:72px}
+.sta:hover{border-color:var(--sea2)}
+.sta svg.ic{width:52px;height:52px}
+.sta b{display:block;font-size:18px}.sta span{color:var(--soft);font-size:15px}
+.sta .n{font-weight:700;display:flex;gap:4px;align-items:center;white-space:nowrap}
+.extra{background:var(--sea);color:#fff}
+.extra .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.big{display:block;text-decoration:none;background:#ffffff14;border:2px solid #ffffff40;border-radius:20px;padding:18px 20px}
+.big:hover{background:#ffffff26}
+.big .glyph{font-size:44px;line-height:1;font-weight:700;color:var(--sun)}
+.big b{display:block;font-size:20px;margin:6px 0 2px}.big span{color:#d8ebff;font-size:15px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-top:14px}
+.how div{background:var(--pale);border-radius:16px;padding:14px 16px}
+.how b{display:block;color:var(--sea2);font-size:18px}
+.how span{font-size:15px;color:var(--soft)}
+/* Lektion */
+.back{display:inline-flex;align-items:center;gap:6px;color:#fff;text-decoration:none;font-weight:700;background:#ffffff1f;border-radius:999px;padding:8px 14px;min-height:44px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 2px;margin-top:14px}
+.tab{flex:none;border:0;background:#ffffff1f;color:#fff;border-radius:14px 14px 0 0;padding:12px 18px;font-weight:700;display:flex;gap:8px;align-items:center;min-height:48px}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.intro{color:var(--soft);margin:0 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;min-height:44px;font-weight:700;font-size:15px}
+.chip[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+.lines{display:grid;gap:14px}
+.ln{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px}
+.ln.cur{border-color:var(--sun);box-shadow:0 0 0 3px #ffc53155}
+.who{font-weight:700;color:var(--sea2);font-size:15px;margin-bottom:6px}
+.who small{color:var(--soft);font-weight:400;margin-left:6px}
+.toks{display:flex;flex-wrap:wrap;gap:6px}
+.tok{border:0;background:var(--pale);border-radius:12px;padding:6px 10px;display:grid;justify-items:start;text-align:left;min-height:44px}
+.tok:hover{background:light-dark(#d6e9fc,#16406b)}
+.tok.on{background:var(--sun);color:#0c2340}
+.tok .g{font-size:24px;font-weight:700;line-height:1.2}
+.tok .l{font-size:15px;color:var(--sea2)}
+.tok.on .l,.tok.on .d{color:#0c2340}
+.tok .d{font-size:14px;color:var(--soft);font-style:italic}
+.hide-l .tok .l,.hide-d .tok .d{display:none}
+.lc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.play{border:0;background:var(--sea);color:#fff;border-radius:999px;padding:8px 16px 8px 12px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.play svg{width:20px;height:20px;fill:currentColor}
+.play.done{background:var(--ok)}
+.reveal{border:2px dashed var(--line);background:none;border-radius:999px;padding:6px 14px;min-height:44px;font-size:15px}
+.de{font-weight:700}
+.ghost{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+.cta{border:0;background:var(--sun);color:#0c2340;border-radius:999px;padding:12px 24px;min-height:52px;font-weight:700;font-size:19px;display:inline-flex;align-items:center;gap:8px}
+.cta svg{width:22px;height:22px;fill:currentColor}
+.prog{height:12px;background:var(--pale);border-radius:99px;overflow:hidden;margin:8px 0 14px;max-width:420px}
+.prog i{display:block;height:100%;background:var(--sun);border-radius:99px}
+.radio{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;background:var(--sea);color:#fff;border-radius:24px;padding:24px}
+.rbtn{width:120px;height:120px;border-radius:50%;border:0;background:var(--sun);color:#0c2340;display:grid;place-items:center}
+.rbtn svg{width:52px;height:52px;fill:currentColor}
+.radio p{margin:6px 0;color:#d8ebff}
+.radio .prog{background:#ffffff26}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-bottom:18px}
+.gbtn{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px;text-align:left;min-height:72px}
+.gbtn[aria-pressed=true]{border-color:var(--sea);background:var(--pale)}
+.gbtn b{display:flex;justify-content:space-between;gap:8px;font-size:18px}.gbtn span{color:var(--soft);font-size:14px}
+.stage{background:var(--pale);border-radius:22px;padding:clamp(16px,3vw,28px);min-height:260px}
+.q{font-size:20px;font-weight:700;margin:0 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:12px 14px;min-height:56px;font-size:18px;font-weight:700;text-align:left}
+.opt small{display:block;font-weight:400;color:var(--sea2);font-size:15px}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff}.opt.ok small{color:#fff}
+.opt.bad{background:var(--bad);border-color:var(--bad);color:#fff}.opt.bad small{color:#fff}
+.fb{min-height:30px;margin:12px 0 4px;font-weight:700}
+.hud{display:flex;justify-content:space-between;gap:10px;color:var(--soft);font-size:15px;margin-bottom:10px;flex-wrap:wrap}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.card{aspect-ratio:4/3;border:0;border-radius:14px;background:var(--sea);color:#fff;display:grid;place-items:center;padding:6px;text-align:center;font-weight:700;font-size:17px;line-height:1.2}
+.card.up{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.card.gr{font-size:20px}
+.card.gr small{display:block;font-size:13px;font-weight:400;color:var(--sea2)}
+.card.done{background:var(--ok);color:#fff;border:0}.card.done small{color:#fff}
+.card .q2{font-size:30px;color:var(--sun)}
+.slot{min-height:70px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;background:var(--card)}
+.slot.ok{border-color:var(--ok);border-style:solid}
+.slot.bad{border-color:var(--bad);border-style:solid}
+.pool{display:flex;flex-wrap:wrap;gap:6px;min-height:56px}
+/* Zahlen & Buchstaben */
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.num{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px;text-align:left;min-height:84px}
+.num b{font-size:30px;color:var(--sea2);display:block;line-height:1}
+.num span{display:block;font-size:19px;font-weight:700}.num small{color:var(--soft);font-size:14px}
+.num.seen{border-color:var(--sun)}
+.grp{margin:22px 0 10px}
+.grp p{margin:4px 0 0;color:var(--soft)}
+.lets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}
+.let{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:10px 12px;text-align:left;min-height:120px}
+.let .bigl{font-size:40px;font-weight:700;line-height:1}
+.let .bigl i{font-style:normal;color:var(--sea2);margin-left:8px}
+.let .snd{display:inline-block;background:var(--sun);color:#0c2340;border-radius:8px;padding:0 8px;font-weight:700;margin:4px 0}
+.let small{display:block;color:var(--soft);font-size:14px;line-height:1.35}
+.huge{font-size:clamp(72px,14vw,120px);font-weight:700;line-height:1;margin:6px 0 14px;color:var(--sea2)}
+.sign{display:inline-block;background:var(--sea);color:#fff;border:6px solid #fff;outline:3px solid var(--sea);border-radius:14px;padding:14px 18px;margin:6px 3px 16px;max-width:100%}
+.sign .row{display:flex;flex-wrap:wrap;gap:4px}
+.sl{border:0;background:#ffffff1a;color:#fff;border-radius:8px;padding:4px 6px;display:grid;justify-items:center;min-width:44px;min-height:60px}
+.sl b{font-size:clamp(26px,5vw,38px);line-height:1.1;letter-spacing:.02em}
+.sl span{font-size:14px;color:var(--sun);min-height:20px}
+.sp{width:16px}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:8px}
+.legend div{background:var(--pale);border-radius:14px;padding:10px 14px}
+.legend b{color:var(--sea2);font-size:20px;margin-right:8px}
+.steps{display:grid;gap:8px;margin:12px 0 4px}
+.steps div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:start;background:var(--pale);border-radius:14px;padding:12px 14px}
+.steps b{color:var(--sea2)}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.links a{display:block;text-decoration:none;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.links a:hover{border-color:var(--sea2)}
+.links b{display:block;color:var(--sea2)}.links span{font-size:15px;color:var(--soft)}
+.note{font-size:14px;color:var(--soft)}
+.prose{max-width:760px}
+/* Radio-Leiste, Toast */
+#rbar{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 6px 6px 18px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px #0005;z-index:9;max-width:calc(100% - 24px)}
+#rbar[hidden]{display:none}
+#rbar button{border:0;background:var(--sun);color:#0c2340;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:700}
+#toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:var(--sun);color:#0c2340;border-radius:20px;padding:12px 20px;font-weight:700;font-size:19px;display:flex;gap:12px;align-items:center;z-index:10;box-shadow:0 8px 26px #0004;max-width:calc(100% - 24px)}
+#toast[hidden]{display:none}
+#toast svg{width:44px;height:44px}
+@keyframes pop{0%{transform:translateX(-50%) scale(.6);opacity:0}60%{transform:translateX(-50%) scale(1.08);opacity:1}100%{transform:translateX(-50%) scale(1)}}
+#toast.show{animation:pop .45s ease-out}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s 2}
+@media(prefers-reduced-motion:reduce){#toast.show,.shake{animation:none}}
+@media(max-width:860px){.home{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.radio{grid-template-columns:minmax(0,1fr);justify-items:start}.mem{grid-template-columns:repeat(3,minmax(0,1fr))}.steps div{grid-template-columns:minmax(0,1fr);gap:2px}.tok .g{font-size:22px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.8-6.2 3.8 1.6-7L2 9.2l7.1-.6z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></symbol>
+    <symbol id="ic-zahlen" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffc531"/><text x="32" y="42" text-anchor="middle" font-family="Comfortaa,sans-serif" font-weight="700" font-size="26" fill="#0b5fa5">1 2 3</text></symbol>
+    <symbol id="ic-hotel" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#bfe3ff"/><rect x="16" y="18" width="32" height="34" rx="3" fill="#fff" stroke="#0b5fa5" stroke-width="2.5"/><g fill="#1f86d1"><rect x="21" y="23" width="6" height="6"/><rect x="29" y="23" width="6" height="6"/><rect x="37" y="23" width="6" height="6"/><rect x="21" y="32" width="6" height="6"/><rect x="37" y="32" width="6" height="6"/></g><rect x="28" y="40" width="8" height="12" fill="#0b5fa5"/><path d="M8 54q8-4 16 0t16 0 16 0" stroke="#1f86d1" stroke-width="3" fill="none"/></symbol>
+    <symbol id="ic-taverne" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffe1a6"/><ellipse cx="32" cy="42" rx="20" ry="7" fill="#fff" stroke="#0b5fa5" stroke-width="2.5"/><path d="M14 30l36-10" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/><g fill="#b4532a"><rect x="20" y="23" width="7" height="7" rx="2" transform="rotate(-15 23 27)"/><rect x="29" y="21" width="7" height="7" rx="2" transform="rotate(-15 32 24)"/><rect x="38" y="18" width="7" height="7" rx="2" transform="rotate(-15 41 22)"/></g><g fill="#ffc531"><rect x="22" y="38" width="3" height="8" rx="1"/><rect x="27" y="37" width="3" height="9" rx="1"/><rect x="32" y="38" width="3" height="8" rx="1"/><rect x="37" y="37" width="3" height="9" rx="1"/></g></symbol>
+    <symbol id="ic-strand" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#bfe3ff"/><path d="M2 44h60v6a30 30 0 0 1-60 0z" fill="#f3d9a4"/><path d="M12 40q20-28 40 0z" fill="#e23d7a"/><path d="M22 40q10-28 10-28t10 28" fill="#fff" opacity=".9"/><path d="M32 12v34" stroke="#0c2340" stroke-width="2.5"/><circle cx="46" cy="47" r="5" fill="#ffc531" stroke="#0b5fa5" stroke-width="2"/></symbol>
+    <symbol id="ic-eis" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#ffd9e6"/><path d="M22 32h20l-10 26z" fill="#e0a45c" stroke="#a8692b" stroke-width="2"/><path d="M25 36l12 6M24 41l10 5M39 36l-10 9" stroke="#a8692b" stroke-width="1.5"/><circle cx="26" cy="28" r="8" fill="#6b3b1f"/><circle cx="38" cy="28" r="8" fill="#ff7aa2"/><circle cx="32" cy="19" r="7" fill="#fff4d6"/></symbol>
+    <symbol id="ic-lindos" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#bfe3ff"/><path d="M6 48q10-16 26-18t26 18v4H6z" fill="#e8d2a4"/><g fill="#fff" stroke="#0b5fa5" stroke-width="1.5"><rect x="18" y="38" width="10" height="10"/><rect x="30" y="34" width="12" height="14"/><rect x="44" y="40" width="9" height="8"/></g><g fill="#f4ead0" stroke="#a88b53" stroke-width="1.2"><rect x="22" y="14" width="3" height="14"/><rect x="28" y="14" width="3" height="14"/><rect x="34" y="14" width="3" height="14"/><rect x="40" y="14" width="3" height="14"/><rect x="20" y="11" width="25" height="3"/></g></symbol>
+    <symbol id="ic-nacht" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#18345c"/><path d="M38 14a16 16 0 1 0 12 26 13 13 0 0 1-12-26z" fill="#ffc531"/><g fill="#fff"><circle cx="18" cy="20" r="1.8"/><circle cx="24" cy="44" r="1.4"/><circle cx="48" cy="18" r="1.6"/></g></symbol>
+    <symbol id="cat" viewBox="0 0 80 80"><path d="M14 30L18 6l16 14h12L62 6l4 24" fill="#ffffff" stroke="#0c2340" stroke-width="3" stroke-linejoin="round"/><ellipse cx="40" cy="44" rx="28" ry="26" fill="#ffffff" stroke="#0c2340" stroke-width="3"/><path d="M20 22l4-10 7 8z" fill="#ff9fb8"/><path d="M60 22l-4-10-7 8z" fill="#ff9fb8"/><path d="M40 18q-6 8-14 10 6-10 14-10zm0 0q6 8 14 10-6-10-14-10z" fill="#f0a35a"/><ellipse cx="30" cy="42" rx="4" ry="5.5" fill="#0c2340"/><ellipse cx="50" cy="42" rx="4" ry="5.5" fill="#0c2340"/><circle cx="31.5" cy="40" r="1.5" fill="#fff"/><circle cx="51.5" cy="40" r="1.5" fill="#fff"/><path d="M37 51h6l-3 3z" fill="#ff7aa2"/><path d="M40 54q-3 5-8 3M40 54q3 5 8 3" stroke="#0c2340" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 48l16 2M8 56l16-2M72 48l-16 2M72 56l-16-2" stroke="#0c2340" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<main id="app"><div class="band top"><div class="wrap"><h1>Louis lernt Griechisch</h1></div></div></main>
+
+<div id="rbar" hidden><span id="rtxt">Radio läuft</span><button id="rstop" type="button">Stopp</button></div>
+<div id="toast" hidden role="status" aria-live="polite"></div>
+
+<script>
+{
+const D = {"lessons": [{"id": "hotel", "de": "Im Hotel", "gr": "Στο ξενοδοχείο", "laut": "Sto xenodhochío", "intro": "Louis trifft am Pool Níkos, einen Jungen aus Rhodos.", "who": {"N": ["Νίκος", "Níkos"], "L": ["Λουί", "Louis"]}, "lines": [{"s": "N", "de": "Hallo! Wie heißt du?", "a": "c7199b84b6", "w": [{"g": "Γεια", "l": "ja", "d": "Gesundheit", "a": "3741104851"}, {"g": "σου!", "l": "su", "d": "dir", "a": "b961ba873d"}, {"g": "Πώς", "l": "pos", "d": "wie", "a": "4155b70bec"}, {"g": "σε", "l": "se", "d": "dich", "a": "b581d577f3"}, {"g": "λένε;", "l": "léne", "d": "nennen-sie", "a": "375939e731"}]}, {"s": "L", "de": "Guten Morgen! Ich heiße Louis. Und du?", "a": "831d659b6b", "w": [{"g": "Καλημέρα!", "l": "kaliméra", "d": "Guten-Morgen", "a": "fd2be584f1"}, {"g": "Με", "l": "me", "d": "mich", "a": "1a55c581ab"}, {"g": "λένε", "l": "léne", "d": "nennen-sie", "a": "375939e731"}, {"g": "Λουί.", "l": "Luí", "d": "Louis", "a": "a16bdc02c8"}, {"g": "Κι", "l": "ki", "d": "und", "a": "8d3ab3f7d1"}, {"g": "εσύ;", "l": "esí", "d": "du", "a": "b100ccd944"}]}, {"s": "N", "de": "Ich heiße Níkos. Wie alt bist du?", "a": "d980411416", "w": [{"g": "Με", "l": "me", "d": "mich", "a": "1a55c581ab"}, {"g": "λένε", "l": "léne", "d": "nennen-sie", "a": "375939e731"}, {"g": "Νίκο.", "l": "Níko", "d": "Níkos", "a": "95f7bd494b"}, {"g": "Πόσων", "l": "póson", "d": "wie-vieler", "a": "0c326bd6be"}, {"g": "χρονών", "l": "chronón", "d": "Jahre", "a": "e7e2081266"}, {"g": "είσαι;", "l": "íse", "d": "bist-du", "a": "ec95253a92"}]}, {"s": "L", "de": "Ich bin neun Jahre alt.", "a": "812293a49e", "w": [{"g": "Είμαι", "l": "íme", "d": "bin-ich", "a": "e769405eba"}, {"g": "εννιά", "l": "enjá", "d": "neun", "a": "0f654db394"}, {"g": "χρονών.", "l": "chronón", "d": "Jahre", "a": "e7e2081266"}]}, {"s": "N", "de": "Woher kommst du?", "a": "8a2405e294", "w": [{"g": "Από", "l": "apó", "d": "von", "a": "f33e83c7bf"}, {"g": "πού", "l": "pu", "d": "wo", "a": "761253aea4"}, {"g": "είσαι;", "l": "íse", "d": "bist-du", "a": "ec95253a92"}]}, {"s": "L", "de": "Ich komme aus Deutschland.", "a": "d98adbf276", "w": [{"g": "Είμαι", "l": "íme", "d": "bin-ich", "a": "e769405eba"}, {"g": "από", "l": "apó", "d": "von", "a": "65c21b8540"}, {"g": "τη", "l": "ti", "d": "die", "a": "01fdd806fb"}, {"g": "Γερμανία.", "l": "Jermanía", "d": "Deutschland", "a": "2e21a72a16"}]}, {"s": "N", "de": "Super! Willkommen auf Rhodos!", "a": "98f38b837c", "w": [{"g": "Τέλεια!", "l": "télia", "d": "perfekt", "a": "5c57029f2f"}, {"g": "Καλώς", "l": "kalós", "d": "gut", "a": "5be90d44cb"}, {"g": "ήρθες", "l": "írthes", "d": "kamst-du", "a": "d0c4ae338c"}, {"g": "στη", "l": "sti", "d": "auf-die", "a": "18d92e45f8"}, {"g": "Ρόδο!", "l": "Ródho", "d": "Rhodos", "a": "198349b3fe"}]}, {"s": "L", "de": "Danke! Gehen wir in den Pool?", "a": "d295907bbf", "w": [{"g": "Ευχαριστώ!", "l": "efcharistó", "d": "danke", "a": "d36d69309f"}, {"g": "Πάμε", "l": "páme", "d": "gehen-wir", "a": "a032f81877"}, {"g": "στην", "l": "stin", "d": "in-das", "a": "4f1a78bea1"}, {"g": "πισίνα;", "l": "pisína", "d": "Schwimmbecken", "a": "20dc911a8d"}]}, {"s": "N", "de": "Ja, los!", "a": "5279fa1e37", "w": [{"g": "Ναι,", "l": "ne", "d": "ja", "a": "bc2e657c6c"}, {"g": "πάμε!", "l": "páme", "d": "gehen-wir", "a": "cada71395f"}]}], "vocab": [{"g": "Γεια σου!", "l": "ja su", "de": "Hallo!", "a": "2456997471"}, {"g": "Καλημέρα!", "l": "kaliméra", "de": "Guten Morgen!", "a": "940aadbfe2"}, {"g": "Με λένε Λουί.", "l": "me léne Luí", "de": "Ich heiße Louis.", "a": "d9552b1996"}, {"g": "Ευχαριστώ!", "l": "efcharistó", "de": "Danke!", "a": "b9ade0dc72"}, {"g": "Ναι", "l": "ne", "de": "Ja", "a": "bc2e657c6c"}, {"g": "Πάμε!", "l": "páme", "de": "Los geht's!", "a": "126021b624"}, {"g": "πισίνα", "l": "pisína", "de": "Pool", "a": "20dc911a8d"}, {"g": "Γερμανία", "l": "Jermanía", "de": "Deutschland", "a": "2e21a72a16"}], "ta": "885d3f30ef", "radio": "radio-hotel"}, {"id": "taverne", "de": "In der Taverne", "gr": "Στην ταβέρνα", "laut": "Stin tawérna", "intro": "Abends in der Taverne bestellt Louis selbst.", "who": {"S": ["Σερβιτόρος", "Kellner"], "L": ["Λουί", "Louis"]}, "lines": [{"s": "S", "de": "Guten Abend! Was möchtet ihr?", "a": "171af84d1f", "w": [{"g": "Καλησπέρα!", "l": "kalispéra", "d": "Guten-Abend", "a": "08c6241d7a"}, {"g": "Τι", "l": "ti", "d": "was", "a": "f1bddff8f1"}, {"g": "θα", "l": "tha", "d": "werdet", "a": "a82862836d"}, {"g": "πάρετε;", "l": "párete", "d": "nehmen-ihr", "a": "b3512c8722"}]}, {"s": "L", "de": "Ein Souvlaki und Pommes, bitte.", "a": "24087ce300", "w": [{"g": "Ένα", "l": "éna", "d": "ein", "a": "6e857ce2ed"}, {"g": "σουβλάκι", "l": "suwláki", "d": "Spießchen", "a": "38df077b0c"}, {"g": "και", "l": "ke", "d": "und", "a": "a22ae77e88"}, {"g": "πατάτες,", "l": "patátes", "d": "Kartoffeln", "a": "59d4aa97fc"}, {"g": "παρακαλώ.", "l": "parakaló", "d": "bitte", "a": "1172d288f5"}]}, {"s": "S", "de": "Und was trinkst du?", "a": "c8869e1aba", "w": [{"g": "Και", "l": "ke", "d": "und", "a": "bea9509d97"}, {"g": "τι", "l": "ti", "d": "was", "a": "00308a6722"}, {"g": "θα", "l": "tha", "d": "wirst", "a": "a82862836d"}, {"g": "πιεις;", "l": "pjis", "d": "trinken-du", "a": "752d5f4d63"}]}, {"s": "L", "de": "Eine Orangenlimo, bitte.", "a": "556e4e6254", "w": [{"g": "Μια", "l": "mja", "d": "eine", "a": "662f683e85"}, {"g": "πορτοκαλάδα,", "l": "portokaládha", "d": "Orangenlimo", "a": "80ffe90deb"}, {"g": "παρακαλώ.", "l": "parakaló", "d": "bitte", "a": "1172d288f5"}]}, {"s": "S", "de": "Kommt sofort!", "a": "45fc9649ef", "w": [{"g": "Αμέσως!", "l": "amésos", "d": "sofort", "a": "55fc0c41f7"}]}, {"s": "L", "de": "Sehr lecker!", "a": "2fabf1c917", "w": [{"g": "Πολύ", "l": "polí", "d": "sehr", "a": "ea67685366"}, {"g": "νόστιμο!", "l": "nóstimo", "d": "lecker", "a": "2bcb096e57"}]}, {"s": "L", "de": "Die Rechnung, bitte.", "a": "13832d8245", "w": [{"g": "Τον", "l": "ton", "d": "die", "a": "4176b52c2e"}, {"g": "λογαριασμό,", "l": "logharjasmó", "d": "Rechnung", "a": "7cae525974"}, {"g": "παρακαλώ.", "l": "parakaló", "d": "bitte", "a": "1172d288f5"}]}, {"s": "S", "de": "Bitte sehr. Tschüss!", "a": "818e791747", "w": [{"g": "Ορίστε.", "l": "oríste", "d": "bitte-sehr", "a": "c1c0938452"}, {"g": "Γεια", "l": "ja", "d": "Gesundheit", "a": "3741104851"}, {"g": "σας!", "l": "sas", "d": "euch", "a": "843352d175"}]}, {"s": "L", "de": "Danke, tschüss!", "a": "58a06c5541", "w": [{"g": "Ευχαριστούμε,", "l": "efcharistúme", "d": "danken-wir", "a": "52da5569aa"}, {"g": "γεια", "l": "ja", "d": "Gesundheit", "a": "d0d50d9485"}, {"g": "σας!", "l": "sas", "d": "euch", "a": "843352d175"}]}], "vocab": [{"g": "Καλησπέρα!", "l": "kalispéra", "de": "Guten Abend!", "a": "be698a4a4f"}, {"g": "παρακαλώ", "l": "parakaló", "de": "bitte", "a": "1172d288f5"}, {"g": "σουβλάκι", "l": "suwláki", "de": "Souvlaki (Fleischspieß)", "a": "38df077b0c"}, {"g": "πατάτες", "l": "patátes", "de": "Pommes", "a": "59d4aa97fc"}, {"g": "πορτοκαλάδα", "l": "portokaládha", "de": "Orangenlimo", "a": "80ffe90deb"}, {"g": "Πολύ νόστιμο!", "l": "polí nóstimo", "de": "Sehr lecker!", "a": "2fabf1c917"}, {"g": "Τον λογαριασμό, παρακαλώ.", "l": "ton logharjasmó, parakaló", "de": "Die Rechnung, bitte.", "a": "13832d8245"}, {"g": "Γεια σας!", "l": "ja sas", "de": "Tschüss! (zu mehreren)", "a": "30bb31ca12"}], "ta": "c7c5d3501e", "radio": "radio-taverne"}, {"id": "strand", "de": "Am Strand", "gr": "Στην παραλία", "laut": "Stin paralía", "intro": "Louis und Níkos gehen ans Meer.", "who": {"N": ["Νίκος", "Níkos"], "L": ["Λουί", "Louis"]}, "lines": [{"s": "N", "de": "Lass uns baden gehen!", "a": "d790b3fd63", "w": [{"g": "Πάμε", "l": "páme", "d": "gehen-wir", "a": "a032f81877"}, {"g": "για", "l": "ja", "d": "zum", "a": "ba0966c57c"}, {"g": "μπάνιο!", "l": "bánjo", "d": "Baden", "a": "2310992d53"}]}, {"s": "L", "de": "Ja! Ist das Meer warm?", "a": "9e8e14ab5c", "w": [{"g": "Ναι!", "l": "ne", "d": "ja", "a": "bc2e657c6c"}, {"g": "Η", "l": "i", "d": "das", "a": "a23c458f54"}, {"g": "θάλασσα", "l": "thálassa", "d": "Meer", "a": "0f7d6e9217"}, {"g": "είναι", "l": "íne", "d": "ist", "a": "4c03cb0bb6"}, {"g": "ζεστή;", "l": "zestí", "d": "warm", "a": "dd9107f2d0"}]}, {"s": "N", "de": "Nein, es ist ein bisschen kalt.", "a": "7598a58af2", "w": [{"g": "Όχι,", "l": "óchi", "d": "nein", "a": "d48c0aa495"}, {"g": "είναι", "l": "íne", "d": "ist-es", "a": "4c03cb0bb6"}, {"g": "λίγο", "l": "lígho", "d": "wenig", "a": "2931677224"}, {"g": "κρύα.", "l": "kría", "d": "kalt", "a": "3c269c8802"}]}, {"s": "L", "de": "Macht nichts! Wo ist der Ball?", "a": "61185e570b", "w": [{"g": "Δεν", "l": "dhen", "d": "nicht", "a": "13cdff50c1"}, {"g": "πειράζει!", "l": "pirázi", "d": "stört-es", "a": "f1a109f0b1"}, {"g": "Πού", "l": "pu", "d": "wo", "a": "5989460a23"}, {"g": "είναι", "l": "íne", "d": "ist", "a": "4c03cb0bb6"}, {"g": "η", "l": "i", "d": "der", "a": "6f2f730414"}, {"g": "μπάλα;", "l": "bála", "d": "Ball", "a": "aa84514507"}]}, {"s": "N", "de": "Dort, im Sand.", "a": "f43b986e51", "w": [{"g": "Εκεί,", "l": "ekí", "d": "dort", "a": "6efc5b81ae"}, {"g": "στην", "l": "stin", "d": "im", "a": "4f1a78bea1"}, {"g": "άμμο.", "l": "ámo", "d": "Sand", "a": "2890ed2797"}]}, {"s": "L", "de": "Schau! Ein Fisch!", "a": "927cba4bf5", "w": [{"g": "Κοίτα!", "l": "kíta", "d": "schau", "a": "c00632ada1"}, {"g": "Ένα", "l": "éna", "d": "ein", "a": "6e857ce2ed"}, {"g": "ψάρι!", "l": "psári", "d": "Fisch", "a": "17f4c56975"}]}, {"s": "N", "de": "Wow, wie schön!", "a": "ac36ef5adf", "w": [{"g": "Ουάου,", "l": "uáu", "d": "wow", "a": "5f53427766"}, {"g": "τι", "l": "ti", "d": "wie", "a": "00308a6722"}, {"g": "ωραίο!", "l": "oréo", "d": "schön", "a": "a3928d8409"}]}], "vocab": [{"g": "θάλασσα", "l": "thálassa", "de": "Meer", "a": "0f7d6e9217"}, {"g": "μπάλα", "l": "bála", "de": "Ball", "a": "aa84514507"}, {"g": "ψάρι", "l": "psári", "de": "Fisch", "a": "17f4c56975"}, {"g": "Όχι", "l": "óchi", "de": "Nein", "a": "d48c0aa495"}, {"g": "κρύα", "l": "kría", "de": "kalt", "a": "3c269c8802"}, {"g": "ζεστή", "l": "zestí", "de": "warm", "a": "dd9107f2d0"}, {"g": "Κοίτα!", "l": "kíta", "de": "Schau!", "a": "08f6e87269"}, {"g": "Τι ωραίο!", "l": "ti oréo", "de": "Wie schön!", "a": "33d33ed3f6"}], "ta": "9ff51aeec7", "radio": "radio-strand"}, {"id": "eis", "de": "Eis kaufen", "gr": "Το παγωτό", "laut": "To paghotó", "intro": "Louis kauft sich ganz allein ein Eis.", "who": {"P": ["Πωλήτρια", "Verkäuferin"], "L": ["Λουί", "Louis"]}, "lines": [{"s": "L", "de": "Hallo! Ein Eis, bitte.", "a": "6ea42dc0d8", "w": [{"g": "Γεια", "l": "ja", "d": "Gesundheit", "a": "3741104851"}, {"g": "σας!", "l": "sas", "d": "Ihnen", "a": "843352d175"}, {"g": "Ένα", "l": "éna", "d": "ein", "a": "6e857ce2ed"}, {"g": "παγωτό,", "l": "paghotó", "d": "Eis", "a": "f24501bb42"}, {"g": "παρακαλώ.", "l": "parakaló", "d": "bitte", "a": "1172d288f5"}]}, {"s": "P", "de": "Welche Sorte möchtest du?", "a": "a8b1c560fc", "w": [{"g": "Τι", "l": "ti", "d": "was", "a": "f1bddff8f1"}, {"g": "γεύση", "l": "jéfsi", "d": "Geschmack", "a": "816b80c49c"}, {"g": "θέλεις;", "l": "thélis", "d": "willst-du", "a": "00cedd3515"}]}, {"s": "L", "de": "Schokolade und Erdbeere.", "a": "7d896e28e7", "w": [{"g": "Σοκολάτα", "l": "sokoláta", "d": "Schokolade", "a": "72cad1bcfe"}, {"g": "και", "l": "ke", "d": "und", "a": "a22ae77e88"}, {"g": "φράουλα.", "l": "fráula", "d": "Erdbeere", "a": "29c8a4b7be"}]}, {"s": "P", "de": "In der Waffel oder im Becher?", "a": "2568faa7f7", "w": [{"g": "Σε", "l": "se", "d": "in", "a": "0d1117bff6"}, {"g": "χωνάκι", "l": "chonáki", "d": "Tütchen", "a": "0d96636851"}, {"g": "ή", "l": "i", "d": "oder", "a": "93fdaf0be6"}, {"g": "κυπελάκι;", "l": "kipeláki", "d": "Becherchen", "a": "2c2b2f04b9"}]}, {"s": "L", "de": "In der Waffel. Wie viel kostet das?", "a": "c5ee648b8c", "w": [{"g": "Σε", "l": "se", "d": "in", "a": "0d1117bff6"}, {"g": "χωνάκι.", "l": "chonáki", "d": "Tütchen", "a": "0d96636851"}, {"g": "Πόσο", "l": "póso", "d": "wie-viel", "a": "6758e92dc1"}, {"g": "κάνει;", "l": "káni", "d": "macht-es", "a": "45fa2cbd71"}]}, {"s": "P", "de": "Drei Euro.", "a": "5808da5c3b", "w": [{"g": "Τρία", "l": "tría", "d": "drei", "a": "ca213ac5a4"}, {"g": "ευρώ.", "l": "ewró", "d": "Euro", "a": "1b4f87467e"}]}, {"s": "L", "de": "Bitte sehr. Vielen Dank!", "a": "eee09dde10", "w": [{"g": "Ορίστε.", "l": "oríste", "d": "bitte-sehr", "a": "c1c0938452"}, {"g": "Ευχαριστώ", "l": "efcharistó", "d": "danke", "a": "d36d69309f"}, {"g": "πολύ!", "l": "polí", "d": "sehr", "a": "25546f8fa9"}]}, {"s": "P", "de": "Guten Appetit!", "a": "97d4aea667", "w": [{"g": "Καλή", "l": "kalí", "d": "guten", "a": "e56f9923a1"}, {"g": "απόλαυση!", "l": "apólafsi", "d": "Genuss", "a": "3abc75198d"}]}], "vocab": [{"g": "παγωτό", "l": "paghotó", "de": "Eis", "a": "f24501bb42"}, {"g": "σοκολάτα", "l": "sokoláta", "de": "Schokolade", "a": "a9f1ed6984"}, {"g": "φράουλα", "l": "fráula", "de": "Erdbeere", "a": "29c8a4b7be"}, {"g": "χωνάκι", "l": "chonáki", "de": "Waffel (Hörnchen)", "a": "0d96636851"}, {"g": "Πόσο κάνει;", "l": "póso káni", "de": "Wie viel kostet das?", "a": "53b9e8bce4"}, {"g": "τρία ευρώ", "l": "tría ewró", "de": "drei Euro", "a": "4e31b6abf1"}, {"g": "Ορίστε.", "l": "oríste", "de": "Bitte sehr.", "a": "b4ee7fcae3"}, {"g": "Ευχαριστώ πολύ!", "l": "efcharistó polí", "de": "Vielen Dank!", "a": "b5ae341aed"}], "ta": "3f7c58aa2a", "radio": "radio-eis"}, {"id": "lindos", "de": "In Lindos", "gr": "Στη Λίνδο", "laut": "Sti Líndho", "intro": "Mit Papa durch die weißen Gassen von Lindos.", "who": {"B": ["Μπαμπάς", "Papa"], "L": ["Λουί", "Louis"]}, "lines": [{"s": "B", "de": "Schau, Louis! Ein Eselchen!", "a": "3a5ee87bb6", "w": [{"g": "Κοίτα,", "l": "kíta", "d": "schau", "a": "c00632ada1"}, {"g": "Λουί!", "l": "Luí", "d": "Louis", "a": "a16bdc02c8"}, {"g": "Ένα", "l": "éna", "d": "ein", "a": "6e857ce2ed"}, {"g": "γαϊδουράκι!", "l": "ghaidhuráki", "d": "Eselchen", "a": "682d5a7a32"}]}, {"s": "L", "de": "Es ist klein und grau.", "a": "501d6e6e01", "w": [{"g": "Είναι", "l": "íne", "d": "ist-es", "a": "af3c592430"}, {"g": "μικρό", "l": "mikró", "d": "klein", "a": "dcf594397b"}, {"g": "και", "l": "ke", "d": "und", "a": "a22ae77e88"}, {"g": "γκρι.", "l": "gri", "d": "grau", "a": "34d74783d6"}]}, {"s": "B", "de": "Und dort? Eine Katze!", "a": "92a8f00dd7", "w": [{"g": "Και", "l": "ke", "d": "und", "a": "bea9509d97"}, {"g": "εκεί;", "l": "ekí", "d": "dort", "a": "4ff440c5f5"}, {"g": "Μια", "l": "mja", "d": "eine", "a": "662f683e85"}, {"g": "γάτα!", "l": "gháta", "d": "Katze", "a": "ea7968084d"}]}, {"s": "L", "de": "Die Katze ist weiß und schwarz.", "a": "a03845fdec", "w": [{"g": "Η", "l": "i", "d": "die", "a": "a23c458f54"}, {"g": "γάτα", "l": "gháta", "d": "Katze", "a": "ea7968084d"}, {"g": "είναι", "l": "íne", "d": "ist", "a": "4c03cb0bb6"}, {"g": "άσπρη", "l": "áspri", "d": "weiß", "a": "6811d64102"}, {"g": "και", "l": "ke", "d": "und", "a": "a22ae77e88"}, {"g": "μαύρη.", "l": "máwri", "d": "schwarz", "a": "da2f8cbd5b"}]}, {"s": "B", "de": "Die Häuser hier sind weiß.", "a": "1079a3a41e", "w": [{"g": "Τα", "l": "ta", "d": "die", "a": "ea791f23ff"}, {"g": "σπίτια", "l": "spítja", "d": "Häuser", "a": "e9f05d73fa"}, {"g": "εδώ", "l": "edhó", "d": "hier", "a": "9f753bc69f"}, {"g": "είναι", "l": "íne", "d": "sind", "a": "4c03cb0bb6"}, {"g": "άσπρα.", "l": "áspra", "d": "weiß", "a": "28dde1bfa7"}]}, {"s": "L", "de": "Und der Himmel ist blau!", "a": "3c8cc5ad0a", "w": [{"g": "Και", "l": "ke", "d": "und", "a": "bea9509d97"}, {"g": "ο", "l": "o", "d": "der", "a": "f11b450615"}, {"g": "ουρανός", "l": "uranós", "d": "Himmel", "a": "b5eca1b1b6"}, {"g": "είναι", "l": "íne", "d": "ist", "a": "4c03cb0bb6"}, {"g": "μπλε!", "l": "ble", "d": "blau", "a": "d1b20b3f5b"}]}, {"s": "B", "de": "Bravo! Du sprichst sehr gut Griechisch!", "a": "f9ad2c9284", "w": [{"g": "Μπράβο!", "l": "brávo", "d": "bravo", "a": "ce74c76550"}, {"g": "Μιλάς", "l": "milás", "d": "sprichst-du", "a": "2757ff1792"}, {"g": "πολύ", "l": "polí", "d": "sehr", "a": "25546f8fa9"}, {"g": "καλά", "l": "kalá", "d": "gut", "a": "dbf52da09c"}, {"g": "ελληνικά!", "l": "eliniká", "d": "Griechisch", "a": "ab92487c3b"}]}], "vocab": [{"g": "γαϊδουράκι", "l": "ghaidhuráki", "de": "Eselchen", "a": "682d5a7a32"}, {"g": "γάτα", "l": "gháta", "de": "Katze", "a": "ea7968084d"}, {"g": "μικρό", "l": "mikró", "de": "klein", "a": "dcf594397b"}, {"g": "άσπρο", "l": "áspro", "de": "weiß", "a": "0e617c6a8a"}, {"g": "μαύρο", "l": "máwro", "de": "schwarz", "a": "0b12e83368"}, {"g": "μπλε", "l": "ble", "de": "blau", "a": "d1b20b3f5b"}, {"g": "σπίτια", "l": "spítja", "de": "Häuser", "a": "e9f05d73fa"}, {"g": "ουρανός", "l": "uranós", "de": "Himmel", "a": "b5eca1b1b6"}], "ta": "0105c0a24d", "radio": "radio-lindos"}, {"id": "nacht", "de": "Gute Nacht", "gr": "Καληνύχτα", "laut": "Kaliníchta", "intro": "Der Tag ist vorbei. Mama bringt Louis ins Bett.", "who": {"M": ["Μαμά", "Mama"], "L": ["Λουί", "Louis"]}, "lines": [{"s": "M", "de": "Louis, bist du müde?", "a": "e4e25cd73c", "w": [{"g": "Λουί,", "l": "Luí", "d": "Louis", "a": "a16bdc02c8"}, {"g": "είσαι", "l": "íse", "d": "bist-du", "a": "ec95253a92"}, {"g": "κουρασμένος;", "l": "kurasménos", "d": "müde", "a": "39474f181e"}]}, {"s": "L", "de": "Ja, ein bisschen. Das war ein schöner Tag!", "a": "be87dd63c6", "w": [{"g": "Ναι,", "l": "ne", "d": "ja", "a": "bc2e657c6c"}, {"g": "λίγο.", "l": "lígho", "d": "wenig", "a": "2931677224"}, {"g": "Ήταν", "l": "ítan", "d": "war-es", "a": "c614e945a3"}, {"g": "ωραία", "l": "oréa", "d": "schöner", "a": "8d98a4b410"}, {"g": "μέρα!", "l": "méra", "d": "Tag", "a": "3080f2804f"}]}, {"s": "M", "de": "Was hat dir am besten gefallen?", "a": "e9e464ef69", "w": [{"g": "Τι", "l": "ti", "d": "was", "a": "f1bddff8f1"}, {"g": "σου", "l": "su", "d": "dir", "a": "b961ba873d"}, {"g": "άρεσε", "l": "árese", "d": "gefiel", "a": "6168f70f55"}, {"g": "πιο", "l": "pjo", "d": "mehr", "a": "612fa147f7"}, {"g": "πολύ;", "l": "polí", "d": "viel", "a": "25546f8fa9"}]}, {"s": "L", "de": "Das Meer und das Eis!", "a": "43a7b10247", "w": [{"g": "Η", "l": "i", "d": "das", "a": "a23c458f54"}, {"g": "θάλασσα", "l": "thálassa", "d": "Meer", "a": "0f7d6e9217"}, {"g": "και", "l": "ke", "d": "und", "a": "a22ae77e88"}, {"g": "το", "l": "to", "d": "das", "a": "1e5368bac4"}, {"g": "παγωτό!", "l": "paghotó", "d": "Eis", "a": "f24501bb42"}]}, {"s": "M", "de": "Gute Nacht, mein Schatz.", "a": "0531bb593e", "w": [{"g": "Καληνύχτα,", "l": "kaliníchta", "d": "Gute-Nacht", "a": "1b7e041e84"}, {"g": "αγάπη", "l": "aghápi", "d": "Liebe", "a": "830515ad99"}, {"g": "μου.", "l": "mu", "d": "meine", "a": "8013b0ab38"}]}, {"s": "L", "de": "Gute Nacht! Bis morgen!", "a": "8221927909", "w": [{"g": "Καληνύχτα!", "l": "kaliníchta", "d": "Gute-Nacht", "a": "1b7e041e84"}, {"g": "Τα", "l": "ta", "d": "die", "a": "ea791f23ff"}, {"g": "λέμε", "l": "léme", "d": "sagen-wir", "a": "3db59c01d5"}, {"g": "αύριο!", "l": "áwrio", "d": "morgen", "a": "4a19410f27"}]}], "vocab": [{"g": "Καληνύχτα!", "l": "kaliníchta", "de": "Gute Nacht!", "a": "42041b90c0"}, {"g": "κουρασμένος", "l": "kurasménos", "de": "müde", "a": "39474f181e"}, {"g": "μέρα", "l": "méra", "de": "Tag", "a": "3080f2804f"}, {"g": "αύριο", "l": "áwrio", "de": "morgen", "a": "4a19410f27"}, {"g": "Τα λέμε!", "l": "ta léme", "de": "Bis bald!", "a": "213205f7d7"}, {"g": "αγάπη μου", "l": "aghápi mu", "de": "mein Schatz", "a": "1b609e2589"}, {"g": "Ήταν ωραία!", "l": "ítan oréa", "de": "Es war schön!", "a": "6ab5e3ec5e"}, {"g": "λίγο", "l": "lígho", "de": "ein bisschen", "a": "2931677224"}], "ta": "1b7e041e84", "radio": "radio-nacht"}], "numbers": [{"n": 1, "g": "ένα", "l": "éna", "a": "46fe33163d"}, {"n": 2, "g": "δύο", "l": "dhío", "a": "a7fb0a2f69"}, {"n": 3, "g": "τρία", "l": "tría", "a": "7da52cb863"}, {"n": 4, "g": "τέσσερα", "l": "téssera", "a": "a339f6f51c"}, {"n": 5, "g": "πέντε", "l": "pénde", "a": "4a6ce1bffa"}, {"n": 6, "g": "έξι", "l": "éxi", "a": "c9633a65eb"}, {"n": 7, "g": "εφτά", "l": "eftá", "a": "d8ba2fd929"}, {"n": 8, "g": "οχτώ", "l": "ochtó", "a": "074fde1a75"}, {"n": 9, "g": "εννιά", "l": "enjá", "a": "0f654db394"}, {"n": 10, "g": "δέκα", "l": "dhéka", "a": "18f74ec897"}, {"n": 11, "g": "έντεκα", "l": "éndeka", "a": "006804ab8d"}, {"n": 12, "g": "δώδεκα", "l": "dhódheka", "a": "7d0df9f084"}, {"n": 13, "g": "δεκατρία", "l": "dhekatría", "a": "d5fcd18631"}, {"n": 14, "g": "δεκατέσσερα", "l": "dhekatéssera", "a": "56e63b7ffe"}, {"n": 15, "g": "δεκαπέντε", "l": "dhekapénde", "a": "d916d00391"}, {"n": 16, "g": "δεκαέξι", "l": "dhekaéxi", "a": "8bf3604d54"}, {"n": 17, "g": "δεκαεφτά", "l": "dhekaeftá", "a": "c810207d05"}, {"n": 18, "g": "δεκαοχτώ", "l": "dhekaochtó", "a": "d04db7cd5b"}, {"n": 19, "g": "δεκαεννιά", "l": "dhekaenjá", "a": "47f1d5b64b"}, {"n": 20, "g": "είκοσι", "l": "íkosi", "a": "7fd71d52ec"}], "letters": [{"U": "Α", "lo": "α", "name": "άλφα", "nl": "álfa", "s": "a", "grp": 1, "ex": "αγάπη", "exl": "aghápi", "exd": "Liebe", "tip": "", "a": "13722ba865"}, {"U": "Ε", "lo": "ε", "name": "έψιλον", "nl": "épsilon", "s": "e", "grp": 1, "ex": "εννιά", "exl": "enjá", "exd": "neun", "tip": "", "a": "1080aa9abf"}, {"U": "Ι", "lo": "ι", "name": "γιώτα", "nl": "jóta", "s": "i", "grp": 1, "ex": "ιστορία", "exl": "istoría", "exd": "Geschichte", "tip": "", "a": "ef58474274"}, {"U": "Κ", "lo": "κ", "name": "κάπα", "nl": "kápa", "s": "k", "grp": 1, "ex": "Κοίτα!", "exl": "kíta", "exd": "Schau!", "tip": "", "a": "45d741a52d"}, {"U": "Μ", "lo": "μ", "name": "μι", "nl": "mi", "s": "m", "grp": 1, "ex": "μέρα", "exl": "méra", "exd": "Tag", "tip": "", "a": "72b8c7334e"}, {"U": "Ο", "lo": "ο", "name": "όμικρον", "nl": "ómikron", "s": "o", "grp": 1, "ex": "Όχι", "exl": "óchi", "exd": "nein", "tip": "", "a": "82f6c6541d"}, {"U": "Τ", "lo": "τ", "name": "ταυ", "nl": "taf", "s": "t", "grp": 1, "ex": "τρία", "exl": "tría", "exd": "drei", "tip": "", "a": "d2a6e0e1f2"}, {"U": "Ζ", "lo": "ζ", "name": "ζήτα", "nl": "zíta", "s": "z", "grp": 1, "ex": "ζεστή", "exl": "zestí", "exd": "warm", "tip": "Summendes s wie bei „Sonne“, nie wie unser z.", "a": "a85fb090cb"}, {"U": "Η", "lo": "η", "name": "ήτα", "nl": "íta", "s": "i", "grp": 2, "ex": "ήλιος", "exl": "ílios", "exd": "Sonne", "tip": "Sieht aus wie H, klingt aber wie i.", "a": "7cfffad023"}, {"U": "Ρ", "lo": "ρ", "name": "ρο", "nl": "ro", "s": "r", "grp": 2, "ex": "Ρόδος", "exl": "Ródhos", "exd": "Rhodos", "tip": "Sieht aus wie P, ist aber ein gerolltes r.", "a": "12c808c13d"}, {"U": "Χ", "lo": "χ", "name": "χι", "nl": "chi", "s": "ch", "grp": 2, "ex": "χωνάκι", "exl": "chonáki", "exd": "Waffel", "tip": "Sieht aus wie X, klingt wie ch in „Bach“.", "a": "757125400d"}, {"U": "Υ", "lo": "υ", "name": "ύψιλον", "nl": "ípsilon", "s": "i", "grp": 2, "ex": "ύπνος", "exl": "ípnos", "exd": "Schlaf", "tip": "Klingt wie i.", "a": "288989a98f"}, {"U": "Β", "lo": "β", "name": "βήτα", "nl": "wíta", "s": "w", "grp": 2, "ex": "βάρκα", "exl": "wárka", "exd": "Boot", "tip": "Sieht aus wie B, klingt aber wie w.", "a": "4026059891"}, {"U": "Ν", "lo": "ν", "name": "νι", "nl": "ni", "s": "n", "grp": 2, "ex": "Ναι", "exl": "ne", "exd": "ja", "tip": "Klein sieht es aus wie v, ist aber ein n.", "a": "75d70a5ff9"}, {"U": "Π", "lo": "π", "name": "πι", "nl": "pi", "s": "p", "grp": 3, "ex": "παγωτό", "exl": "paghotó", "exd": "Eis", "tip": "", "a": "ce166b9a45"}, {"U": "Λ", "lo": "λ", "name": "λάμδα", "nl": "lámdha", "s": "l", "grp": 3, "ex": "Λουί", "exl": "Luí", "exd": "Louis", "tip": "", "a": "fadb08f96e"}, {"U": "Σ", "lo": "σ ς", "name": "σίγμα", "nl": "sígma", "s": "s", "grp": 3, "ex": "σοκολάτα", "exl": "sokoláta", "exd": "Schokolade", "tip": "Am Wortende schreibt man ς.", "a": "740ca9a0ef"}, {"U": "Γ", "lo": "γ", "name": "γάμμα", "nl": "ghámma", "s": "gh / j", "grp": 3, "ex": "γάτα", "exl": "gháta", "exd": "Katze", "tip": "Vor a, o, u ein weiches gh, vor e und i wie j.", "a": "cafb437549"}, {"U": "Δ", "lo": "δ", "name": "δέλτα", "nl": "dhélta", "s": "dh", "grp": 3, "ex": "δέκα", "exl": "dhéka", "exd": "zehn", "tip": "Wie das englische th in „this“.", "a": "11b5cb690d"}, {"U": "Θ", "lo": "θ", "name": "θήτα", "nl": "thíta", "s": "th", "grp": 3, "ex": "θάλασσα", "exl": "thálassa", "exd": "Meer", "tip": "Wie das englische th in „think“: Zunge zwischen die Zähne.", "a": "7773510410"}, {"U": "Φ", "lo": "φ", "name": "φι", "nl": "fi", "s": "f", "grp": 3, "ex": "φράουλα", "exl": "fráula", "exd": "Erdbeere", "tip": "", "a": "3e1e369b0c"}, {"U": "Ψ", "lo": "ψ", "name": "ψι", "nl": "psi", "s": "ps", "grp": 3, "ex": "ψάρι", "exl": "psári", "exd": "Fisch", "tip": "", "a": "8cdffdddc2"}, {"U": "Ξ", "lo": "ξ", "name": "ξι", "nl": "xi", "s": "x", "grp": 3, "ex": "ξενοδοχείο", "exl": "xenodhochío", "exd": "Hotel", "tip": "", "a": "1210b1dbc4"}, {"U": "Ω", "lo": "ω", "name": "ωμέγα", "nl": "oméga", "s": "o", "grp": 3, "ex": "ωραίο", "exl": "oréo", "exd": "schön", "tip": "Das zweite o.", "a": "ae7252fca5"}], "pairs": [{"p": "ου", "s": "u", "ex": "ουρανός", "exl": "uranós", "exd": "Himmel", "a": "b5eca1b1b6"}, {"p": "αι", "s": "e", "ex": "και", "exl": "ke", "exd": "und", "a": "a22ae77e88"}, {"p": "ει", "s": "i", "ex": "είναι", "exl": "íne", "exd": "ist", "a": "4c03cb0bb6"}, {"p": "οι", "s": "i", "ex": "Κοίτα", "exl": "kíta", "exd": "schau", "a": "c00632ada1"}, {"p": "μπ", "s": "b", "ex": "μπάλα", "exl": "bála", "exd": "Ball", "a": "aa84514507"}, {"p": "ντ", "s": "d", "ex": "πέντε", "exl": "pénde", "exd": "fünf", "a": "4a6ce1bffa"}, {"p": "γκ", "s": "g", "ex": "γκρι", "exl": "gri", "exd": "grau", "a": "34d74783d6"}, {"p": "αυ", "s": "aw / af", "ex": "αύριο", "exl": "áwrio", "exd": "morgen", "a": "4a19410f27"}, {"p": "ευ", "s": "ew / ef", "ex": "ευχαριστώ", "exl": "efcharistó", "exd": "danke", "a": "4464d9c5b9"}], "signs": [{"sign": "ΤΑΞΙ", "w": "ταξί", "l": "taxí", "de": "Taxi", "a": "2b5d52792d"}, {"sign": "ΚΑΦΕ", "w": "καφέ", "l": "kafé", "de": "Café", "a": "47a4161a97"}, {"sign": "ΠΙΤΣΑ", "w": "πίτσα", "l": "pítsa", "de": "Pizza", "a": "241ba68f35"}, {"sign": "ΡΟΔΟΣ", "w": "Ρόδος", "l": "Ródhos", "de": "Rhodos", "a": "017185c593"}, {"sign": "ΛΙΝΔΟΣ", "w": "Λίνδος", "l": "Líndhos", "de": "Lindos", "a": "c78c826ea7"}, {"sign": "ΠΑΓΩΤΟ", "w": "παγωτό", "l": "paghotó", "de": "Eis", "a": "f24501bb42"}, {"sign": "ΣΟΥΒΛΑΚΙ", "w": "σουβλάκι", "l": "suwláki", "de": "Souvlaki", "a": "38df077b0c"}, {"sign": "ΠΑΡΑΛΙΑ", "w": "παραλία", "l": "paralía", "de": "Strand", "a": "60c7368a61"}, {"sign": "ΛΙΜΑΝΙ", "w": "λιμάνι", "l": "limáni", "de": "Hafen", "a": "fadd3535d9"}, {"sign": "ΤΟΥΑΛΕΤΑ", "w": "τουαλέτα", "l": "tualéta", "de": "Toilette", "a": "ddd0eeab70"}, {"sign": "ΕΞΟΔΟΣ", "w": "έξοδος", "l": "éxodhos", "de": "Ausgang", "a": "de02b49667"}, {"sign": "ΦΑΡΜΑΚΕΙΟ", "w": "φαρμακείο", "l": "farmakío", "de": "Apotheke", "a": "9bab75beb8"}, {"sign": "ΑΕΡΟΔΡΟΜΙΟ", "w": "αεροδρόμιο", "l": "aerodhrómio", "de": "Flughafen", "a": "e3f60ec102"}, {"sign": "ΣΟΥΠΕΡ ΜΑΡΚΕΤ", "w": "σούπερ μάρκετ", "l": "súper márket", "de": "Supermarkt", "a": "9d328ae11d"}], "numRadio": "radio-zahlen"};
+const STOPS = [
+  {id:'zahlen', de:'Zahlen 1 bis 20', short:'Zahlen', gr:'Οι αριθμοί', x:205, y:430},
+  {id:'hotel', x:300, y:300}, {id:'taverne', x:470, y:380}, {id:'strand', x:560, y:220},
+  {id:'eis', x:720, y:330}, {id:'lindos', x:830, y:180}, {id:'nacht', x:690, y:95}
+];
+const LK = {dec:'Entschlüsseln', lis:'Mitlesen', rad:'Radio', quiz:'Hör-Quiz', mem:'Memory', puz:'Satz-Puzzle'};
+const MAX = D.lessons.length * 6 + 9;
+const KEY = 'louis-griechisch-v1';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const star = (on = true) => `<svg class="st${on ? '' : ' off'}" aria-hidden="true"><use href="#i-star"/></svg>`;
+const icon = id => `<svg class="ic" aria-hidden="true"><use href="#ic-${id}"/></svg>`;
+const playIc = '<svg aria-hidden="true"><use href="#i-play"/></svg>';
+const pauseIc = '<svg aria-hidden="true"><use href="#i-pause"/></svg>';
+
+let S = {st:{}, heard:{}, runs:{}, rsec:{}, nums:[], signs:[], tl:true, td:true, slow:false};
+try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && v.st) S = Object.assign(S, v); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const has = (g, k) => !!(S.st[g] && S.st[g][k]);
+const count = g => Object.keys(S.st[g] || {}).length;
+const total = () => Object.values(S.st).reduce((n, o) => n + Object.keys(o).length, 0);
+
+let toastT;
+function win(g, k, label) {
+  if (has(g, k)) return;
+  (S.st[g] = S.st[g] || {})[k] = 1; save();
+  const t = $('#toast');
+  t.innerHTML = `<svg aria-hidden="true"><use href="#cat"/></svg><span>Μπράβο! Stern für ${esc(label)}</span>${star()}`;
+  t.hidden = false; t.classList.remove('show'); void t.offsetWidth; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 2800);
+  document.querySelectorAll('[data-total]').forEach(e => e.textContent = total());
+}
+
+/* ---------- Ton ---------- */
+const au = new Audio(); au.preload = 'auto'; au.preservesPitch = true;
+const ra = new Audio(); ra.loop = true;
+let radioId = null, radioTick = null;
+function play(id) {
+  return new Promise(res => {
+    au.onended = au.onerror = () => { ra.volume = 1; res(); };
+    au.src = 'a/' + id + '.wav';
+    au.defaultPlaybackRate = au.playbackRate = S.slow ? 0.7 : 1;
+    if (!ra.paused) ra.volume = 0.15;
+    const p = au.play(); if (p) p.catch(() => res());
+  });
+}
+function stopAll() { au.pause(); au.onended = null; runToken++; }
+let runToken = 0;
+
+function radioStart(id, file, label) {
+  ra.src = 'a/' + file + '.wav'; ra.volume = 1;
+  ra.play().catch(() => {});
+  radioId = id; $('#rtxt').textContent = 'Radio läuft: ' + label; $('#rbar').hidden = false;
+  clearInterval(radioTick);
+  radioTick = setInterval(() => {
+    if (ra.paused) return;
+    S.rsec[radioId] = (S.rsec[radioId] || 0) + 5; save();
+    if (S.rsec[radioId] >= 300) win(radioId, 'rad', 'Radio hören');
+    const pr = document.getElementById('rprog'); if (pr && pr.dataset.id === radioId) pr.style.width = Math.min(100, S.rsec[radioId] / 3) + '%';
+    const rm = document.getElementById('rmin'); if (rm && rm.dataset.id === radioId) rm.textContent = Math.floor(S.rsec[radioId] / 60);
+  }, 5000);
+  syncRadioBtn();
+}
+function radioStop() { ra.pause(); clearInterval(radioTick); radioId = null; $('#rbar').hidden = true; syncRadioBtn(); }
+function syncRadioBtn() { const b = document.getElementById('rbtn'); if (b) { const on = radioId === b.dataset.id && !ra.paused; b.innerHTML = on ? pauseIc : playIc; b.setAttribute('aria-label', on ? 'Radio anhalten' : 'Radio starten'); } }
+$('#rstop').addEventListener('click', radioStop);
+
+/* ---------- Startseite ---------- */
+function lessonMeta(id) { if (id === 'zahlen') return STOPS[0]; return D.lessons.find(l => l.id === id); }
+function maxOf(id) { return ['zahlen', 'abc', 'schild'].includes(id) ? 3 : 6; }
+function mapSvg() {
+  const pts = STOPS.map(s => `${s.x},${s.y}`).join(' ');
+  const stops = STOPS.map(s => {
+    const m = lessonMeta(s.id), n = count(s.id), mx = maxOf(s.id);
+    return `<a href="#${s.id === 'zahlen' ? 'zahlen' : 'l-' + s.id}" aria-label="${esc(m.de)}, ${n} von ${mx} Sternen">
+      <circle class="ring" cx="${s.x}" cy="${s.y}" r="46" fill="#fff" stroke="${n >= mx ? '#ffc531' : '#0b5fa5'}" stroke-width="5"/>
+      <use href="#ic-${s.id}" x="${s.x - 38}" y="${s.y - 38}" width="76" height="76"/>
+      <rect x="${s.x - 78}" y="${s.y + 52}" width="156" height="34" rx="17" fill="#0c2340" opacity=".85"/>
+      <text x="${s.x}" y="${s.y + 75}" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" font-family="Andika,sans-serif">${esc(m.short || m.de)}</text>
+      ${n ? `<text x="${s.x + 40}" y="${s.y - 36}" text-anchor="middle" font-size="22" font-weight="700" fill="#0c2340" font-family="Andika,sans-serif" stroke="#ffc531" stroke-width="10" paint-order="stroke">${n}/${mx}</text>` : ''}
+    </a>`;
+  }).join('');
+  return `<svg class="map" viewBox="0 0 1000 560" role="group" aria-label="Spielkarte mit Stationen">
+    <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fb0ee"/><stop offset="1" stop-color="#0b5fa5"/></linearGradient>
+    <linearGradient id="isl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e2b0"/><stop offset="1" stop-color="#e2c27f"/></linearGradient></defs>
+    <rect width="1000" height="560" fill="url(#sea)"/>
+    <circle cx="910" cy="70" r="46" fill="#ffc531"/><circle cx="910" cy="70" r="62" fill="#ffc531" opacity=".25"/>
+    <g stroke="#ffffff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"><path d="M40 90q15-10 30 0t30 0"/><path d="M880 470q15-10 30 0t30 0"/><path d="M60 520q15-10 30 0t30 0"/><path d="M420 520q15-10 30 0t30 0"/></g>
+    <path d="M90 470C40 400 120 330 200 300S260 200 360 190 480 120 560 130 700 60 790 80 930 120 900 230 860 300 800 380 640 470 520 480 300 520 200 510 120 500 90 470z" fill="#0c2340" opacity=".18" transform="translate(10 14)"/>
+    <path d="M90 470C40 400 120 330 200 300S260 200 360 190 480 120 560 130 700 60 790 80 930 120 900 230 860 300 800 380 640 470 520 480 300 520 200 510 120 500 90 470z" fill="url(#isl)"/>
+    <path d="M420 230q50-60 110-40 60 20 90-10 40-30 80 10" fill="#9bb76b" opacity=".55"/>
+    <g fill="#6f8f3a"><circle cx="390" cy="250" r="12"/><circle cx="640" cy="160" r="10"/><circle cx="250" cy="390" r="11"/><circle cx="600" cy="420" r="12"/></g>
+    <g><path d="M140 140h70l-12 18h-46z" fill="#fff"/><path d="M175 140V92l26 40h-26" fill="#ffffff"/><path d="M175 92v48" stroke="#0c2340" stroke-width="3"/><path d="M143 140h64" stroke="#e23d7a" stroke-width="5"/></g>
+    <polyline points="${pts}" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="2 16" stroke-linecap="round"/>
+    ${stops}
+    <use href="#cat" x="20" y="300" width="110" height="110"/>
+    <g font-family="Andika,sans-serif"><rect x="10" y="236" width="196" height="58" rx="18" fill="#fff"/><path d="M60 290l-6 20 24-20z" fill="#fff"/>
+    <text x="108" y="262" text-anchor="middle" font-size="22" font-weight="700" fill="#0c2340">Γεια σου, Λουί!</text><text x="108" y="284" text-anchor="middle" font-size="16" fill="#1f86d1">ja su, Luí!</text></g>
+  </svg>`;
+}
+function home() {
+  const sta = STOPS.map(s => { const m = lessonMeta(s.id), n = count(s.id), mx = maxOf(s.id);
+    return `<a class="sta" href="#${s.id === 'zahlen' ? 'zahlen' : 'l-' + s.id}">${icon(s.id)}<div><b>${esc(m.de)}</b><span>${esc(m.gr)}</span></div><div class="n">${star(n > 0)} ${n}/${mx}</div></a>`; }).join('');
+  return `<header class="band top"><div class="wrap hrow"><div><h1>Louis lernt Griechisch</h1><div class="gr">Ελληνικά για τον Λουί <small>Elliniká ja ton Luí</small></div></div>
+    <div class="score">${star()} <span data-total>${total()}</span>&nbsp;/ ${MAX}</div></div></header>
+  <section class="band"><div class="wrap home"><div>${mapSvg()}</div><div><h2>Deine Reise über die Insel</h2><p class="intro">Jede Station ist eine kleine Geschichte aus dem Urlaub. Sammle Sterne, dann geht's zur nächsten.</p><div class="stations">${sta}</div></div></div>
+    <div class="wrap"><div class="how">
+      <div><b>Entschlüsseln</b><span>Jedes Wort steht auf Deutsch darunter. Antippen und hören.</span></div>
+      <div><b>Mitlesen</b><span>Die Geschichte hören und dabei mitlesen, drei Mal.</span></div>
+      <div><b>Radio</b><span>Leise im Hintergrund laufen lassen, beim Spielen oder Malen.</span></div>
+      <div><b>Spielen</b><span>Quiz, Memory und Satz-Puzzle. Hier kommen die Sterne.</span></div></div></div></section>
+  <section class="band extra"><div class="wrap">
+    <a class="big" href="#buchstaben"><div class="glyph">Α Β Γ</div><b>Buchstaben-Detektiv</b><span>Die griechische Schrift knacken, Gruppe für Gruppe. ${count('abc')}/3 Sterne</span></a>
+    <a class="big" href="#schilder"><div class="glyph">ΤΑΞΙ</div><b>Schilder lesen</b><span>Echte Schilder von Rhodos entziffern. ${count('schild')}/3 Sterne</span></a>
+    <a class="big" href="#eltern"><div class="glyph">i</div><b>Für Mama und Papa</b><span>So funktioniert die Methode, Tagesplan und Links zum Hören.</span></a>
+  </div></section>`;
+}
+
+/* ---------- Lektion ---------- */
+let L = null, tab = 'dec', game = null;
+function lessonHead(title, gr, laut, id, back = '#home') {
+  return `<header class="band top"${id.length > 6 || D.lessons.some(l => l.id === id) ? ' style="padding-bottom:0"' : ''}><div class="wrap"><div class="hrow"><div><a class="back" href="${back}">← Karte</a><h1 style="margin-top:12px">${esc(title)}</h1><div class="gr">${esc(gr)} <small>${esc(laut)}</small></div></div>
+    <div class="score">${star()} ${count(id)} / ${maxOf(id)}</div></div>`;
+}
+function tok(w, extra = '') { return `<button class="tok" type="button" data-a="${w.a}" ${extra}><span class="g">${esc(w.g)}</span><span class="l">${esc(w.l)}</span><span class="d">${esc(w.d)}</span></button>`; }
+function lineCard(ln, i, withCtl) {
+  const who = L.who[ln.s];
+  return `<div class="ln" id="ln${i}"><div class="who">${esc(who[0])}<small>${esc(who[1])}</small></div>
+    <div class="toks">${ln.w.map((w, j) => tok(w, `data-w="${j}"`)).join('')}</div>
+    ${withCtl ? `<div class="lc"><button class="play${(S.heard[L.id] || []).includes(i) ? ' done' : ''}" type="button" data-line="${i}">${playIc} Satz hören</button>
+      <button class="reveal" type="button" data-rev="${i}">Was heißt das?</button><span class="de" id="de${i}" hidden>${esc(ln.de)}</span></div>` : ''}</div>`;
+}
+function toggles() {
+  return `<div class="bar"><button class="chip" type="button" data-tg="tl" aria-pressed="${S.tl}">Lautschrift</button>
+    <button class="chip" type="button" data-tg="td" aria-pressed="${S.td}">Wort für Wort</button>
+    <button class="chip" type="button" data-tg="slow" aria-pressed="${S.slow}">Langsam sprechen</button></div>`;
+}
+function lessonView(id) {
+  L = D.lessons.find(l => l.id === id); if (!L) return home();
+  const tabs = ['dec', 'lis', 'rad', 'play'].map(t => {
+    const lab = {dec:'Entschlüsseln', lis:'Mitlesen', rad:'Radio', play:'Spielen'}[t];
+    const got = t === 'play' ? ['quiz', 'mem', 'puz'].filter(k => has(id, k)).length : (has(id, t) ? 1 : 0);
+    const mx = t === 'play' ? 3 : 1;
+    return `<button class="tab" type="button" role="tab" data-tab="${t}" aria-selected="${tab === t}">${lab} <span>${star(got >= mx)}</span></button>`; }).join('');
+  return lessonHead(L.de, L.gr, L.laut, id) + `<div class="tabs" role="tablist">${tabs}</div></div></header>
+    <section class="band"><div class="wrap" id="panel">${panel()}</div></section>`;
+}
+function panel() {
+  const cls = (S.tl ? '' : ' hide-l') + (S.td ? '' : ' hide-d');
+  if (tab === 'dec') {
+    const n = (S.heard[L.id] || []).length;
+    return `<p class="intro">${esc(L.intro)} Tippe auf jedes Wort, um es zu hören. Unter dem griechischen Wort steht, wie man es spricht und was es Wort für Wort heißt.</p>${toggles()}
+      <div class="prog" aria-label="Sätze gehört"><i style="width:${n / L.lines.length * 100}%"></i></div>
+      <div class="lines${cls}">${L.lines.map((ln, i) => lineCard(ln, i, true)).join('')}</div>`;
+  }
+  if (tab === 'lis') {
+    const r = S.runs[L.id] || 0;
+    return `<p class="intro">Hör die ganze Geschichte und lies dabei mit. Das gelbe Wort wird gerade gesprochen. Beim Papagei-Modus gibt es nach jedem Satz eine Pause zum Nachsprechen.</p>
+      ${toggles()}<div class="bar"><button class="cta" type="button" id="runbtn">${playIc} Geschichte abspielen</button>
+      <button class="chip" type="button" data-tg="parrot" aria-pressed="${!!S.parrot}">Papagei-Modus</button></div>
+      <div>Durchgänge: <b id="runs">${Math.min(r, 3)}</b> von 3</div><div class="prog"><i id="runprog" style="width:${Math.min(r, 3) / 3 * 100}%"></i></div>
+      <div class="lines${cls}">${L.lines.map((ln, i) => lineCard(ln, i, false)).join('')}</div>`;
+  }
+  if (tab === 'rad') {
+    const sec = S.rsec[L.id] || 0;
+    return `<div class="radio"><button class="rbtn" id="rbtn" type="button" data-id="${L.id}" aria-label="Radio starten">${playIc}</button>
+      <div><h2>Griechisch-Radio</h2><p>Die Geschichte läuft immer wieder, ganz leise im Hintergrund. Du musst nicht zuhören! Spiel, mal oder bau Lego dabei. Dein Kopf lernt trotzdem mit.</p>
+      <p>Schon gehört: <b id="rmin" data-id="${L.id}">${Math.floor(sec / 60)}</b> von 5 Minuten für den Stern</p><div class="prog"><i id="rprog" data-id="${L.id}" style="width:${Math.min(100, sec / 3)}%"></i></div>
+      <p class="note" style="color:#d8ebff">Das Radio spielt weiter, wenn du auf der Seite woanders hingehst. Die Seite muss dafür offen bleiben.</p></div></div>`;
+  }
+  const gl = [['quiz', 'Hör-Quiz', 'Hören und das Richtige antippen'], ['mem', 'Memory', 'Griechisch und Deutsch finden'], ['puz', 'Satz-Puzzle', 'Sätze richtig zusammensetzen']];
+  return `<div class="games">${gl.map(([k, t, s]) => `<button class="gbtn" type="button" data-game="${k}" aria-pressed="${game && game.k === k}"><b>${t} ${star(has(L.id, k))}</b><span>${s}</span></button>`).join('')}</div>
+    <div class="stage" id="stage">${game ? '' : '<p class="q">Such dir ein Spiel aus!</p><p>Tipp: Erst Entschlüsseln und Mitlesen, dann klappt es viel leichter.</p>'}</div>`;
+}
+
+/* Mitlesen mit Karaoke */
+async function playLine(i, mark = true) {
+  const ln = L.lines[i], el = document.getElementById('ln' + i);
+  document.querySelectorAll('.ln.cur').forEach(e => e.classList.remove('cur'));
+  if (el) { el.classList.add('cur'); if (mark) el.scrollIntoView({block:'nearest', behavior:'smooth'}); }
+  const wts = ln.w.map(w => w.l.length + 2), sum = wts.reduce((a, b) => a + b, 0);
+  const toks = el ? el.querySelectorAll('.tok') : [];
+  let raf;
+  const tick = () => {
+    if (au.duration && !au.paused) {
+      const f = Math.max(0, au.currentTime - 0.12) / Math.max(0.1, au.duration - 0.25) * sum;
+      let acc = 0, k = 0; while (k < wts.length - 1 && acc + wts[k] < f) { acc += wts[k]; k++; }
+      toks.forEach((t, j) => t.classList.toggle('on', j === k));
+    }
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+  await play(ln.a);
+  cancelAnimationFrame(raf); toks.forEach(t => t.classList.remove('on'));
+  if (el) el.classList.remove('cur');
+}
+async function runStory() {
+  const my = ++runToken;
+  const btn = $('#runbtn'); if (btn) btn.disabled = true;
+  for (let i = 0; i < L.lines.length; i++) {
+    if (my !== runToken) return;
+    const t0 = Date.now();
+    await playLine(i);
+    if (my !== runToken) return;
+    const gap = S.parrot ? (Date.now() - t0) * 1.3 + 800 : 500;
+    await new Promise(r => setTimeout(r, gap));
+  }
+  if (my !== runToken) return;
+  S.runs[L.id] = (S.runs[L.id] || 0) + 1; save();
+  const r = Math.min(3, S.runs[L.id]);
+  if ($('#runs')) { $('#runs').textContent = r; $('#runprog').style.width = r / 3 * 100 + '%'; }
+  if (btn) btn.disabled = false;
+  if (S.runs[L.id] >= 3) win(L.id, 'lis', 'Mitlesen');
+}
+
+/* ---------- Spiele ---------- */
+function allVocab() { return D.lessons.flatMap(l => l.vocab); }
+function startGame(k) {
+  stopAll();
+  if (k === 'quiz') {
+    const v = shuffle(L.vocab); game = {k, items: v.concat(shuffle(L.vocab)).slice(0, 8), i: 0, score: 0, done: false};
+  } else if (k === 'mem') {
+    const v = shuffle(L.vocab).slice(0, 6);
+    game = {k, cards: shuffle(v.flatMap((x, i) => [{p:i, gr:true, x}, {p:i, gr:false, x}])), open: [], matched: [], tries: 0, lock: false};
+  } else {
+    const ls = shuffle(L.lines.filter(l => l.w.length >= 2 && l.w.length <= 6)).slice(0, 4);
+    game = {k, ls, i: 0, ans: [], pool: [], state: ''};
+    setupPuzzle();
+  }
+  document.querySelectorAll('.gbtn').forEach(b => b.setAttribute('aria-pressed', b.dataset.game === k));
+  renderGame();
+  if (k === 'quiz') quizSpeak();
+}
+function setupPuzzle() { const ln = game.ls[game.i]; game.pool = shuffle(ln.w.map((w, j) => ({...w, j}))); game.ans = []; game.state = ''; }
+function quizSpeak() { const it = game.items[game.i]; if (it && game.i % 2 === 0) play(it.a); }
+function renderGame() {
+  const st = $('#stage'); if (!st || !game) return;
+  if (game.k === 'quiz') {
+    if (game.i >= game.items.length) {
+      const ok = game.score >= 6; if (ok) win(L.id, 'quiz', 'das Hör-Quiz');
+      st.innerHTML = `<p class="q">${game.score} von ${game.items.length} richtig!</p><p>${ok ? 'Super gemacht!' : 'Fast! Ab 6 richtigen gibt es den Stern.'}</p><button class="cta" type="button" data-game="quiz">Nochmal spielen</button>`; return;
+    }
+    const it = game.items[game.i], hear = game.i % 2 === 0;
+    const others = shuffle(allVocab().filter(v => v.de !== it.de && v.g !== it.g)).slice(0, 3);
+    const opts = game.opts || (game.opts = shuffle([it, ...others]));
+    st.innerHTML = `<div class="hud"><span>Frage ${game.i + 1} von ${game.items.length}</span><span>${star()} ${game.score}</span></div>
+      ${hear ? `<p class="q">Hör gut zu! Was bedeutet das?</p><div class="bar"><button class="play" type="button" data-say="${it.a}">${playIc} Nochmal hören</button></div>`
+             : `<p class="q">Wie sagt man auf Griechisch: „${esc(it.de)}“?</p>`}
+      <div class="opts">${opts.map((o, n) => `<button class="opt" type="button" data-opt="${n}">${hear ? esc(o.de) : `${esc(o.g)}<small>${esc(o.l)}</small>`}</button>`).join('')}</div>
+      <div class="fb" id="fb"></div>`;
+  } else if (game.k === 'mem') {
+    const done = game.matched.length === game.cards.length;
+    st.innerHTML = `<div class="hud"><span>Finde die Paare: Griechisch und Deutsch</span><span>Versuche: ${game.tries}</span></div>
+      <div class="mem">${game.cards.map((c, n) => { const up = game.open.includes(n) || game.matched.includes(n);
+        return `<button class="card${up ? ' up' : ''}${c.gr ? ' gr' : ''}${game.matched.includes(n) ? ' done' : ''}" type="button" data-card="${n}" aria-label="${up ? esc(c.gr ? c.x.g : c.x.de) : 'Karte umdrehen'}">${up ? (c.gr ? `<span>${esc(c.x.g)}<small>${esc(c.x.l)}</small></span>` : esc(c.x.de)) : '<span class="q2">?</span>'}</button>`; }).join('')}</div>
+      ${done ? `<p class="q" style="margin-top:14px">Alle Paare gefunden!</p><button class="cta" type="button" data-game="mem">Nochmal spielen</button>` : ''}`;
+    if (done) win(L.id, 'mem', 'Memory');
+  } else {
+    if (game.i >= game.ls.length) { win(L.id, 'puz', 'das Satz-Puzzle'); st.innerHTML = `<p class="q">Alle Sätze geschafft!</p><button class="cta" type="button" data-game="puz">Nochmal spielen</button>`; return; }
+    const ln = game.ls[game.i], ttok = (w, n, where) => `<button class="tok" type="button" data-${where}="${n}"><span class="g">${esc(w.g)}</span><span class="l">${esc(w.l)}</span></button>`;
+    st.innerHTML = `<div class="hud"><span>Satz ${game.i + 1} von ${game.ls.length}</span></div>
+      <p class="q">Bau den Satz: „${esc(ln.de)}“</p>
+      <div class="slot ${game.state}" id="slot">${game.ans.map((w, n) => ttok(w, n, 'back')).join('') || '<span class="note" style="padding:12px">Tippe die Wörter unten in der richtigen Reihenfolge an.</span>'}</div>
+      <div class="pool">${game.pool.map((w, n) => ttok(w, n, 'pick')).join('')}</div>
+      <div class="bar" style="margin-top:14px">${game.state === 'ok' ? '<button class="cta" type="button" id="pnext">Weiter</button>' : ''}${game.state === 'bad' ? '<button class="ghost" type="button" id="pagain">Nochmal versuchen</button>' : ''}
+      <button class="play" type="button" data-say="${ln.a}">${playIc} Satz anhören</button></div>`;
+  }
+}
+function answer(n) {
+  const it = game.items[game.i], o = game.opts[n]; if (game.answered) return;
+  game.answered = true; const right = o === it;
+  if (right) game.score++;
+  document.querySelectorAll('.opt').forEach((b, m) => { if (game.opts[m] === it) b.classList.add('ok'); else if (m === n) b.classList.add('bad'); });
+  $('#fb').innerHTML = (right ? 'Richtig! ' : 'Nicht ganz. ') + `<b>${esc(it.g)}</b> (${esc(it.l)}) heißt „${esc(it.de)}“. <button class="cta" type="button" id="qnext" style="margin-left:8px">Weiter</button>`;
+  if (!right || game.i % 2 === 1) play(it.a);
+}
+
+/* ---------- Zahlen ---------- */
+let zg = null;
+function zahlen() {
+  const seen = new Set(S.nums);
+  return lessonHead('Zahlen 1 bis 20', 'Οι αριθμοί', 'I arithmí', 'zahlen') + `</div></header>
+  <section class="band"><div class="wrap">
+    <p class="intro">Die meisten kennst du schon! Tippe jede Zahl einmal an, das gibt den ersten Stern.</p>
+    <div class="bar"><button class="chip" type="button" data-tg="slow" aria-pressed="${S.slow}">Langsam sprechen</button></div>
+    <div class="nums">${D.numbers.map(n => `<button class="num${seen.has(n.n) ? ' seen' : ''}" type="button" data-num="${n.n}"><b>${n.n}</b><span>${esc(n.g)}</span><small>${esc(n.l)}</small></button>`).join('')}</div>
+    <div class="radio" style="margin-top:24px"><button class="rbtn" id="rbtn" type="button" data-id="zahlen" aria-label="Radio starten">${playIc}</button>
+      <div><h2>Zähl-Radio</h2><p>Von 1 bis 20, immer wieder, leise im Hintergrund. 5 Minuten bringen einen Stern.</p>
+      <p>Schon gehört: <b id="rmin" data-id="zahlen">${Math.floor((S.rsec.zahlen || 0) / 60)}</b> von 5 Minuten</p><div class="prog"><i id="rprog" data-id="zahlen" style="width:${Math.min(100, (S.rsec.zahlen || 0) / 3)}%"></i></div></div></div>
+    <h2 style="margin:28px 0 12px">Zahlen-Ohr ${star(has('zahlen', 'game'))}</h2>
+    <div class="stage" id="zstage"><p class="q">Du hörst eine Zahl. Tippe die richtige an. Ab 8 von 10 gibt es einen Stern.</p><button class="cta" type="button" id="zstart">${playIc} Los geht's</button></div>
+  </div></section>`;
+}
+function zRound() {
+  const st = $('#zstage');
+  if (zg.i >= 10) { const ok = zg.score >= 8; if (ok) win('zahlen', 'game', 'das Zahlen-Ohr');
+    st.innerHTML = `<p class="q">${zg.score} von 10 richtig!</p><p>${ok ? 'Klasse Ohren!' : 'Ab 8 gibt es den Stern. Gleich nochmal?'}</p><button class="cta" type="button" id="zstart">Nochmal</button>`; return; }
+  const max = zg.i < 4 ? 10 : 20, t = 1 + Math.floor(Math.random() * max);
+  const opts = shuffle([t, ...shuffle([...Array(max).keys()].map(x => x + 1).filter(x => x !== t)).slice(0, 5)]);
+  zg.t = t; zg.ans = false;
+  st.innerHTML = `<div class="hud"><span>Runde ${zg.i + 1} von 10</span><span>${star()} ${zg.score}</span></div><p class="q">Welche Zahl hörst du?</p>
+    <div class="bar"><button class="play" type="button" data-say="${D.numbers[t - 1].a}">${playIc} Nochmal hören</button></div>
+    <div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(90px,1fr))">${opts.map(o => `<button class="opt" type="button" data-z="${o}" style="font-size:28px;text-align:center">${o}</button>`).join('')}</div><div class="fb" id="zfb"></div>`;
+  play(D.numbers[t - 1].a);
+}
+
+/* ---------- Buchstaben ---------- */
+const GRP = {1:['Alte Bekannte', 'Diese Buchstaben sehen aus wie bei uns und klingen auch so.'], 2:['Verkleidete', 'Vorsicht, Trick! Sie sehen aus wie unsere Buchstaben, klingen aber anders.'], 3:['Neue Freunde', 'Diese gibt es bei uns nicht. Jeder hat ein Beispielwort, das du schon kennst.']};
+let bg = null;
+function buchstaben() {
+  const lets = g => D.letters.filter(l => l.grp === g).map(l => `<button class="let" type="button" data-say="${l.a}"><div class="bigl">${esc(l.U)}<i>${esc(l.lo)}</i></div>
+    <span class="snd">${esc(l.s)}</span> <small>${esc(l.name)} (${esc(l.nl)})</small><small>${esc(l.ex)} = ${esc(l.exd)}</small>${l.tip ? `<small>${esc(l.tip)}</small>` : ''}</button>`).join('');
+  return lessonHead('Buchstaben-Detektiv', 'Το αλφάβητο', 'To alfáwito', 'abc') + `</div></header>
+  <section class="band"><div class="wrap">
+    <p class="intro prose">Das griechische Alphabet hat 24 Buchstaben, und viele kennst du schon! Tippe einen Buchstaben an: Du hörst seinen Namen und ein Beispielwort. Der gelbe Kasten zeigt, wie er klingt. Ein Strich über einem Buchstaben (á) zeigt: Hier wird betont.</p>
+    ${[1, 2, 3].map(g => `<div class="grp"><h2>${GRP[g][0]} ${star(has('abc', 'g' + g))}</h2><p>${GRP[g][1]}</p></div><div class="lets">${lets(g)}</div>`).join('')}
+    <div class="grp"><h2>Doppel-Laute</h2><p>Zwei Buchstaben, ein Laut. Die brauchst du für Schilder!</p></div>
+    <div class="lets">${D.pairs.map(p => `<button class="let" type="button" data-say="${p.a}"><div class="bigl">${esc(p.p)}</div><span class="snd">${esc(p.s)}</span><small>${esc(p.ex)} (${esc(p.exl)}) = ${esc(p.exd)}</small></button>`).join('')}</div>
+    <h2 style="margin:30px 0 12px">Detektiv-Spiel</h2>
+    <div class="stage" id="bstage"><p class="q">Welche Gruppe willst du knacken? Ab 8 von 10 gibt es einen Stern.</p>
+      <div class="bar">${[1, 2, 3].map(g => `<button class="cta" type="button" data-bg="${g}">${GRP[g][0]}</button>`).join('')}</div></div>
+  </div></section>`;
+}
+function bRound() {
+  const st = $('#bstage');
+  if (bg.i >= 10) { const ok = bg.score >= 8; if (ok) win('abc', 'g' + bg.g, GRP[bg.g][0]);
+    st.innerHTML = `<p class="q">${bg.score} von 10 richtig!</p><p>${ok ? 'Fall gelöst, Detektiv!' : 'Ab 8 gibt es den Stern.'}</p><div class="bar">${[1, 2, 3].map(g => `<button class="cta" type="button" data-bg="${g}">${GRP[g][0]}</button>`).join('')}</div>`; return; }
+  const set = D.letters.filter(l => l.grp === bg.g), t = set[Math.floor(Math.random() * set.length)];
+  const sounds = [...new Set(D.letters.map(l => l.s))].filter(s => s !== t.s);
+  bg.t = t; bg.ans = false; bg.opts = shuffle([t.s, ...shuffle(sounds).slice(0, 3)]);
+  const lower = Math.random() < .5;
+  st.innerHTML = `<div class="hud"><span>Fall ${bg.i + 1} von 10: ${GRP[bg.g][0]}</span><span>${star()} ${bg.score}</span></div>
+    <p class="q">Wie klingt dieser Buchstabe?</p><div class="huge">${esc(lower ? t.lo.split(' ')[0] : t.U)}</div>
+    <div class="opts">${bg.opts.map((o, n) => `<button class="opt" type="button" data-b="${n}" style="text-align:center;font-size:24px">${esc(o)}</button>`).join('')}</div><div class="fb" id="bfb"></div>`;
+}
+
+/* ---------- Schilder ---------- */
+const DIG = D.pairs.map(p => p.p.toUpperCase());
+const LS = Object.fromEntries(D.letters.map(l => [l.U, l.s]));
+const PS = Object.fromEntries(D.pairs.map(p => [p.p.toUpperCase(), p.s]));
+function split(sign) { const out = []; for (let i = 0; i < sign.length;) { const two = sign.slice(i, i + 2); if (DIG.includes(two)) { out.push(two); i += 2; } else { out.push(sign[i]); i++; } } return out; }
+let sg = null;
+function schilder() {
+  return lessonHead('Schilder lesen', 'Οι πινακίδες', 'I pinakídhes', 'schild') + `</div></header>
+  <section class="band"><div class="wrap"><p class="intro prose">Auf Schildern stehen in Griechenland meist GROSSBUCHSTABEN, ohne Betonungsstrich. Tippe auf die Buchstaben: Dann siehst du, wie sie klingen. Was steht auf dem Schild? Gelöst: <b id="sdone">${S.signs.length}</b> von ${D.signs.length}. Sterne bei 5, 10 und allen Schildern.</p>
+  <div class="stage" id="sstage"></div></div></section>`;
+}
+function sRound() {
+  const st = $('#sstage'); if (!st) return;
+  const open = D.signs.map((s, i) => i).filter(i => !S.signs.includes(i));
+  const idx = sg && sg.keep != null ? sg.keep : (open.length ? open[0] : Math.floor(Math.random() * D.signs.length));
+  const s = D.signs[idx];
+  const others = shuffle(D.signs.filter(x => x !== s)).slice(0, 3);
+  sg = {idx, s, opts: shuffle([s, ...others]), ans: false, keep: idx};
+  const words = s.sign.split(' ');
+  st.innerHTML = `<div class="sign" aria-label="Schild"><div class="row">${words.map((w, wi) => split(w).map((c, ci) => `<button class="sl" type="button" data-sl="${wi}-${ci}" data-snd="${esc(PS[c] || LS[c] || '')}"><b>${esc(c)}</b><span></span></button>`).join('') + (wi < words.length - 1 ? '<span class="sp"></span>' : '')).join('')}</div></div>
+    <div class="bar"><button class="ghost" type="button" id="sall">Alle Laute zeigen</button></div>
+    <p class="q">Was steht auf dem Schild?</p><div class="opts">${sg.opts.map((o, n) => `<button class="opt" type="button" data-s="${n}">${esc(o.de)}</button>`).join('')}</div><div class="fb" id="sfb"></div>`;
+}
+
+/* ---------- Eltern ---------- */
+function eltern() {
+  return `<header class="band top"><div class="wrap"><div><a class="back" href="#home">← Karte</a><h1 style="margin-top:12px">Für Mama und Papa</h1><div class="gr">Die Birkenbihl-Methode, kindgerecht</div></div></div></header>
+  <section class="band"><div class="wrap prose">
+    <h2>Die Idee in einem Satz</h2>
+    <p>Louis lernt keine Vokabellisten. Er versteht zuerst jeden Satz Wort für Wort, hört ihn dann oft, auch nebenbei, und wendet ihn erst danach spielerisch an. So hat Vera F. Birkenbihl das Sprachenlernen beschrieben.</p>
+    <h2 style="margin-top:28px">So läuft eine Woche, 10 bis 15 Minuten am Tag</h2>
+    <div class="steps">
+      <div><b>Tag 1</b><span>Neue Station öffnen, „Entschlüsseln“ gemeinsam machen: jedes Wort antippen, die Lautschrift laut mitlesen, über die witzige Wort-für-Wort-Übersetzung lachen.</span></div>
+      <div><b>Tag 2 bis 4</b><span>„Mitlesen“ zwei bis drei Mal pro Tag. Danach das Radio leise laufen lassen, beim Spielen, Malen, Essen oder im Auto.</span></div>
+      <div><b>Ab Tag 3</b><span>Spiele: Hör-Quiz, Memory, Satz-Puzzle. Wenn die drei Sterne sitzen, die nächste Station.</span></div>
+      <div><b>Ab Woche 2</b><span>Nebenher eine Buchstaben-Gruppe pro Woche. Schilder lesen ist die Belohnung und die beste Vorbereitung auf den nächsten Urlaub.</span></div>
+    </div>
+    <h2 style="margin-top:28px">Was hilft</h2>
+    <ul>
+      <li>Nicht abfragen wie in der Schule. Verstehen kommt vor Sprechen, das Sprechen kommt von allein.</li>
+      <li>Lautschrift und Wort-für-Wort-Zeile lassen sich ausschalten. Wenn eine Geschichte sitzt, erst die Lautschrift ausblenden: So liest er automatisch die griechischen Buchstaben.</li>
+      <li>Den Papagei-Modus nutzen: Nach jedem Satz gibt es eine Pause zum Nachsprechen.</li>
+      <li>Im Urlaub anwenden lassen: selbst das Eis bestellen, „Ευχαριστώ“ sagen, Schilder vorlesen. Das ist der größte Motivationsschub.</li>
+      <li>Ein paar Wörter, die Louis schon vom Kellner kennt, kommen in der Taverne vor. Die Zahlen sind als schneller erster Erfolg gedacht.</li>
+    </ul>
+    <h2 style="margin-top:28px">Die Lautschrift</h2>
+    <p>Sie ist für deutsche Kinder geschrieben. Der Strich (á) zeigt die betonte Silbe, genau wie im Griechischen.</p>
+    <div class="legend">
+      <div><b>th</b>wie englisch „think“ (θ)</div><div><b>dh</b>wie englisch „this“ (δ)</div><div><b>gh</b>weiches, gehauchtes g (γ vor a, o, u)</div>
+      <div><b>j</b>γ vor e und i, wie in „ja“</div><div><b>ch</b>wie in „Bach“ oder „ich“ (χ)</div><div><b>z</b>summendes s wie in „Sonne“ (ζ)</div>
+      <div><b>s</b>immer scharf wie in „Bus“ (σ)</div><div><b>w</b>wie in „Wasser“ (β)</div><div><b>r</b>leicht gerollt, mit der Zungenspitze</div>
+    </div>
+    <p class="note">Die Stimme ist die griechische Computerstimme „Melina“ von Apple: klar und korrekt betont, aber eben kein Mensch. Echte Stimmen gibt es über die Links unten.</p>
+  </div></section>
+  <section class="band extra"><div class="wrap prose"><h2>Mehr zum Hören und Spielen</h2>
+    <p style="color:#d8ebff">Für das passive Hören passen auch griechische Kinderlieder. Birkenbihl empfiehlt aber zuerst Texte, die man schon entschlüsselt hat. Bei YouTube am besten mit YouTube Kids oder gemeinsam schauen.</p></div>
+    <div class="wrap links" style="margin-top:14px">
+      <a href="https://www.youtube.com/results?search_query=HeyKids+%CE%A0%CE%B1%CE%B9%CE%B4%CE%B9%CE%BA%CE%AC+%CE%A4%CF%81%CE%B1%CE%B3%CE%BF%CF%8D%CE%B4%CE%B9%CE%B1" target="_blank" rel="noopener" style="color:var(--ink)"><b>HeyKids: Παιδικά Τραγούδια</b><span>Großer griechischer Kanal mit Kinderliedern und Gute-Nacht-Geschichten. Gut als „Klangbad“ im Hintergrund.</span></a>
+      <a href="https://digitaldialects.com/Greek.htm" target="_blank" rel="noopener" style="color:var(--ink)"><b>Digital Dialects: Greek</b><span>Kostenlose Lernspiele ohne Anmeldung: Farben, Tiere, Obst, Zahlen. Oberfläche auf Englisch.</span></a>
+      <a href="https://www.50languages.com/learn-greek-online-free" target="_blank" rel="noopener" style="color:var(--ink)"><b>50LANGUAGES Griechisch</b><span>100 kurze Lektionen mit kostenlosen MP3s von echten Sprechern, Deutsch als Ausgangssprache wählbar. Eher für später oder für Eltern.</span></a>
+      <a href="https://forvo.com/languages/el/" target="_blank" rel="noopener" style="color:var(--ink)"><b>Forvo: Aussprache-Wörterbuch</b><span>Fast jedes griechische Wort, gesprochen von Muttersprachlern. Zum Nachschlagen.</span></a>
+      <a href="https://www.youtube.com/results?search_query=Easy+Greek+street+interviews" target="_blank" rel="noopener" style="color:var(--ink)"><b>Easy Greek (YouTube)</b><span>Straßeninterviews in Griechenland mit Untertiteln. Für später, wenn die Grundlagen sitzen.</span></a>
+    </div></section>`;
+}
+
+/* ---------- Router ---------- */
+function route() {
+  stopAll(); game = null; zg = null; bg = null; sg = null;
+  const h = location.hash.slice(1) || 'home';
+  let html;
+  if (h.startsWith('l-')) { if (!L || L.id !== h.slice(2)) tab = 'dec'; html = lessonView(h.slice(2)); }
+  else if (h === 'zahlen') html = zahlen();
+  else if (h === 'buchstaben') html = buchstaben();
+  else if (h === 'schilder') html = schilder();
+  else if (h === 'eltern') html = eltern();
+  else { html = home(); L = null; }
+  $('#app').innerHTML = html;
+  if (h === 'schilder') sRound();
+  syncRadioBtn();
+  window.scrollTo(0, 0);
+}
+function rerenderPanel() { const p = $('#panel'); if (p) { p.innerHTML = panel(); syncRadioBtn(); } }
+function rerenderLesson() { const y = window.scrollY; $('#app').innerHTML = lessonView(L.id); syncRadioBtn(); window.scrollTo(0, y); }
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  const d = t.dataset;
+  if (d.tg) {
+    S[d.tg] = !S[d.tg]; save(); t.setAttribute('aria-pressed', S[d.tg]);
+    const ls = document.querySelector('.lines'); if (ls) { ls.classList.toggle('hide-l', !S.tl); ls.classList.toggle('hide-d', !S.td); }
+    return;
+  }
+  if (d.tab) { stopAll(); tab = d.tab; game = null; rerenderLesson(); return; }
+  if (d.line != null) {
+    const i = +d.line; stopAll();
+    playLine(i, false).then(() => {
+      const h = S.heard[L.id] = S.heard[L.id] || []; if (!h.includes(i)) { h.push(i); save(); }
+      t.classList.add('done');
+      const pr = document.querySelector('.prog i'); if (pr) pr.style.width = h.length / L.lines.length * 100 + '%';
+      if (h.length >= L.lines.length) win(L.id, 'dec', 'Entschlüsseln');
+    });
+    return;
+  }
+  if (d.a && t.classList.contains('tok')) { stopAll(); play(d.a); return; }
+  if (d.rev != null) { const s = $('#de' + d.rev); s.hidden = !s.hidden; return; }
+  if (t.id === 'runbtn') { stopAll(); runStory(); return; }
+  if (t.id === 'rbtn') {
+    const id = d.id;
+    if (radioId === id && !ra.paused) { radioStop(); return; }
+    if (id === 'zahlen') radioStart('zahlen', D.numRadio, 'Zahlen');
+    else { const l = D.lessons.find(x => x.id === id); radioStart(id, l.radio, l.de); }
+    return;
+  }
+  if (d.game) { startGame(d.game); return; }
+  if (d.say) { play(d.say); return; }
+  if (d.opt != null) { answer(+d.opt); return; }
+  if (t.id === 'qnext') { game.i++; game.opts = null; game.answered = false; renderGame(); quizSpeak(); return; }
+  if (d.card != null) {
+    const n = +d.card, c = game.cards[n];
+    if (game.lock || game.open.includes(n) || game.matched.includes(n)) return;
+    game.open.push(n); if (c.gr) play(c.x.a);
+    if (game.open.length === 2) {
+      game.tries++; const [a, b] = game.open;
+      if (game.cards[a].p === game.cards[b].p) { game.matched.push(a, b); game.open = []; if (!c.gr) play(c.x.a); }
+      else { game.lock = true; setTimeout(() => { game.open = []; game.lock = false; renderGame(); }, 1100); }
+    }
+    renderGame(); return;
+  }
+  if (d.pick != null) {
+    const w = game.pool.splice(+d.pick, 1)[0]; game.ans.push(w); play(w.a);
+    if (!game.pool.length) {
+      const ln = game.ls[game.i], ok = game.ans.map(x => x.g).join(' ') === ln.w.map(x => x.g).join(' ');
+      game.state = ok ? 'ok' : 'bad';
+      if (ok) setTimeout(() => play(ln.a), 450);
+    }
+    renderGame(); if (game.state === 'bad') $('#slot').classList.add('shake'); return;
+  }
+  if (d.back != null) { if (game.state) return; game.pool.push(game.ans.splice(+d.back, 1)[0]); renderGame(); return; }
+  if (t.id === 'pnext') { game.i++; if (game.i < game.ls.length) setupPuzzle(); renderGame(); return; }
+  if (t.id === 'pagain') { setupPuzzle(); renderGame(); return; }
+  if (d.num) {
+    const n = +d.num; play(D.numbers[n - 1].a); t.classList.add('seen');
+    if (!S.nums.includes(n)) { S.nums.push(n); save(); }
+    if (S.nums.length >= 20) win('zahlen', 'list', 'alle Zahlen');
+    return;
+  }
+  if (t.id === 'zstart') { zg = {i: 0, score: 0}; zRound(); return; }
+  if (d.z) {
+    if (zg.ans) return; zg.ans = true; const v = +d.z, ok = v === zg.t; if (ok) zg.score++;
+    document.querySelectorAll('[data-z]').forEach(b => { if (+b.dataset.z === zg.t) b.classList.add('ok'); else if (b === t) b.classList.add('bad'); });
+    const n = D.numbers[zg.t - 1];
+    $('#zfb').innerHTML = `${ok ? 'Richtig!' : 'Das war die ' + zg.t + '.'} <b>${esc(n.g)}</b> (${esc(n.l)}) <button class="cta" type="button" id="znext" style="margin-left:8px">Weiter</button>`;
+    if (!ok) play(n.a);
+    return;
+  }
+  if (t.id === 'znext') { zg.i++; zRound(); return; }
+  if (d.bg) { bg = {g: +d.bg, i: 0, score: 0}; bRound(); return; }
+  if (d.b != null) {
+    if (bg.ans) return; bg.ans = true; const ok = bg.opts[+d.b] === bg.t.s; if (ok) bg.score++;
+    document.querySelectorAll('[data-b]').forEach((b, m) => { if (bg.opts[m] === bg.t.s) b.classList.add('ok'); else if (b === t) b.classList.add('bad'); });
+    $('#bfb').innerHTML = `${ok ? 'Richtig!' : 'Nicht ganz.'} ${esc(bg.t.U)} ${esc(bg.t.lo)} heißt ${esc(bg.t.name)} und klingt wie <b>${esc(bg.t.s)}</b>. ${esc(bg.t.tip)} <button class="cta" type="button" id="bnext" style="margin-left:8px">Weiter</button>`;
+    play(bg.t.a); return;
+  }
+  if (t.id === 'bnext') { bg.i++; bRound(); return; }
+  if (d.sl) { t.querySelector('span').textContent = d.snd; return; }
+  if (t.id === 'sall') { document.querySelectorAll('.sl').forEach(b => b.querySelector('span').textContent = b.dataset.snd); return; }
+  if (d.s != null) {
+    if (sg.ans) return; const o = sg.opts[+d.s], ok = o === sg.s;
+    t.classList.add(ok ? 'ok' : 'bad');
+    if (!ok) { $('#sfb').textContent = 'Nicht ganz. Lies die Laute nochmal!'; return; }
+    sg.ans = true; play(sg.s.a);
+    if (!S.signs.includes(sg.idx)) { S.signs.push(sg.idx); save(); }
+    const n = S.signs.length; $('#sdone').textContent = n;
+    if (n >= 5) win('schild', 's1', '5 Schilder'); if (n >= 10) win('schild', 's2', '10 Schilder'); if (n >= D.signs.length) win('schild', 's3', 'alle Schilder');
+    document.querySelectorAll('.sl').forEach(b => b.querySelector('span').textContent = b.dataset.snd);
+    $('#sfb').innerHTML = `Richtig! Man sagt <b>${esc(sg.s.l)}</b>. <button class="cta" type="button" id="snext" style="margin-left:8px">Nächstes Schild</button>`;
+    return;
+  }
+  if (t.id === 'snext') { sg.keep = null; sRound(); return; }
+});
+
+ra.addEventListener('play', syncRadioBtn); ra.addEventListener('pause', syncRadioBtn);
+window.addEventListener('hashchange', route);
+window.claude?.hot?.snapshot?.(() => S);
+const start = d => { if (d && d.st) S = Object.assign(S, d); route(); };
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
